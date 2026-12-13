@@ -581,62 +581,199 @@ footer p {
 
 
 
-/* AFFILIATE AUTO SLIDER */
+
+/* =====================================
+   SOB OLOKER AFFILIATE BANNER
+   DESKTOP + TABLET + MOBILE
+===================================== */
+
+.affiliate-section {
+    padding: 55px 0;
+    background: #f6f8fb;
+}
+
+.affiliate-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.affiliate-heading span {
+    color: #ee4d2d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.affiliate-heading h2 {
+    font-size: 29px;
+    color: #172b42;
+    margin: 8px 0;
+}
+
+.affiliate-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* SLIDER */
 
 .affiliate-banner-wrapper {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
     overflow: hidden;
     border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
 .affiliate-slider {
     display: flex;
     width: 100%;
     transition: transform 0.7s ease-in-out;
+    will-change: transform;
 }
 
 .affiliate-slide {
     flex: 0 0 100%;
-    min-width: 100%;
-    min-height: 230px;
+    width: 100%;
+    min-width: 0;
+    min-height: 260px;
+    padding: 45px 55px;
     box-sizing: border-box;
+
     display: flex;
     align-items: center;
-    padding: 35px 45px;
-    border-radius: 16px;
-    background: linear-gradient(120deg, #ee4d2d, #ff8a50);
-    color: white;
+
     position: relative;
     overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #ee4d2d,
+        #ff8a50
+    );
+
+    color: white;
 }
+
+/* DEKORASI SHOP */
 
 .affiliate-slide::after {
     content: "SHOP";
     position: absolute;
-    right: 35px;
-    bottom: -45px;
-    font-size: 150px;
+    right: 45px;
+    bottom: -55px;
+
+    font-size: clamp(90px, 13vw, 170px);
     font-weight: 900;
+    line-height: 1;
+
     color: rgba(255,255,255,0.12);
+    pointer-events: none;
 }
 
-.affiliate-slide .affiliate-banner-content {
+/* KONTEN */
+
+.affiliate-banner-content {
     position: relative;
-    z-index: 1;
-    max-width: 500px;
+    z-index: 2;
+    max-width: 550px;
 }
 
-@media (max-width: 600px) {
-    .affiliate-slide {
-        min-height: 210px;
-        padding: 25px 22px;
+.affiliate-label {
+    display: inline-block;
+    background: white;
+    color: #ee4d2d;
+
+    padding: 6px 13px;
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.affiliate-banner-content h3 {
+    color: white;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.2;
+    margin: 17px 0 10px;
+}
+
+.affiliate-banner-content p {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 23px;
+}
+
+.affiliate-banner-content a {
+    display: inline-block;
+
+    background: white;
+    color: #ee4d2d;
+
+    padding: 12px 23px;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.affiliate-banner-content a:hover {
+    background: #172b42;
+    color: white;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+    .affiliate-section {
+        padding: 45px 0;
     }
 
-    .affiliate-slide h3 {
+    .affiliate-slide {
+        min-height: 230px;
+        padding: 35px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .affiliate-section {
+        padding: 40px 0;
+    }
+
+    .affiliate-heading h2 {
         font-size: 23px;
     }
 
+    .affiliate-heading p {
+        font-size: 13px;
+    }
+
+    .affiliate-slide {
+        min-height: 215px;
+        padding: 25px 22px;
+    }
+
+    .affiliate-banner-content h3 {
+        font-size: 24px;
+    }
+
+    .affiliate-banner-content p {
+        font-size: 13px;
+    }
+
     .affiliate-slide::after {
-        font-size: 90px;
+        right: 8px;
+        bottom: -20px;
+        font-size: 85px;
+    }
+}
+
         right: 10px;
     }
 }
