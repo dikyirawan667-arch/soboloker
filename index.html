@@ -589,6 +589,30 @@ function showJobDetail(job) {
 </body>
 </html>
 
+
+<script>
+// SOBLOKER AFFILIATE AUTO SLIDER
+document.addEventListener("DOMContentLoaded", function () {
+    const slider = document.getElementById("affiliate-slider");
+
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll(".affiliate-slide");
+    let currentSlide = 0;
+
+    if (slides.length <= 1) return;
+
+    setInterval(function () {
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slider.style.transform =
+            `translateX(-${currentSlide * 100}%)`;
+
+    }, 4000);
+});
+</script>
+
+                
 </body>
 </html>
 
