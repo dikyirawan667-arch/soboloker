@@ -1,0 +1,493 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SoboLoker adalah portal informasi lowongan kerja Wonosobo dan sekitarnya.">
+    <title>SoboLoker - Lowongan Kerja Wonosobo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+           <a href="#" class="logo">
+    <img src="images/logo.png" alt="SoboLoker">
+</a>
+
+            <nav>
+                <a href="#beranda">Beranda</a>
+                <a href="#lowongan">Lowongan</a>
+                <a href="#kategori">Kategori</a>
+                <a href="#tentang">Tentang</a>
+            </nav>
+
+            <a href="#pasang" class="btn-nav">Pasang Lowongan</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+        <div class="container hero-content">
+            <span class="eyebrow">PORTAL KERJA LOKAL WONOSOBO</span>
+
+            <h1>Temukan Pekerjaan<br>
+                <span>Impianmu di Wonosobo.</span>
+            </h1>
+
+            <p>
+                Satu tempat untuk menemukan peluang kerja
+                terbaik di Wonosobo dan sekitarnya.
+            </p>
+
+            <!-- SEARCH -->
+            <form class="search-box" id="searchForm">
+                <input type="text" id="keyword"
+                    placeholder="Posisi atau nama perusahaan...">
+
+                <select id="location">
+                    <option value="">Semua Wilayah</option>
+                    <option value="Wonosobo">Wonosobo</option>
+                    <option value="Kertek">Kertek</option>
+                    <option value="Kalikajar">Kalikajar</option>
+                    <option value="Garung">Garung</option>
+                    <option value="Mojotengah">Mojotengah</option>
+                </select>
+
+                <button type="submit">Cari Lowongan</button>
+            </form>
+
+            <div class="hero-note">
+                Cari kerja lebih mudah, dekat dengan rumah.
+            </div>
+        </div>
+    </section>
+
+    <!-- KATEGORI -->
+    <section class="section container" id="kategori">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PILIH BIDANGMU</span>
+                <h2>Kategori Pekerjaan</h2>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card" data-category="Administrasi">
+                <span>📋</span>
+                <strong>Administrasi</strong>
+            </button>
+
+            <button class="category-card" data-category="Pendidikan">
+                <span>📚</span>
+                <strong>Pendidikan</strong>
+            </button>
+
+            <button class="category-card" data-category="Kesehatan">
+                <span>🏥</span>
+                <strong>Kesehatan</strong>
+            </button>
+
+            <button class="category-card" data-category="Teknologi">
+                <span>💻</span>
+                <strong>Teknologi</strong>
+            </button>
+
+            <button class="category-card" data-category="Penjualan">
+                <span>🛍️</span>
+                <strong>Penjualan</strong>
+            </button>
+
+            <button class="category-card" data-category="Lainnya">
+                <span>💼</span>
+                <strong>Lainnya</strong>
+            </button>
+        </div>
+    </section>
+
+    <!-- LOWONGAN -->
+    <section class="section jobs-section" id="lowongan">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PELUANG TERBARU</span>
+                    <h2>Lowongan Pekerjaan</h2>
+                    <p>Temukan pekerjaan yang sesuai dengan kemampuanmu.</p>
+                </div>
+                <button class="reset-btn" id="resetSearch">Reset pencarian</button>
+            </div>
+
+            <div class="job-grid" id="jobList">
+
+                <article class="job-card"
+                    data-title="Staff Administrasi"
+                    data-company="Contoh Perusahaan A"
+                    data-location="Wonosobo"
+                    data-category="Administrasi">
+
+                    <span class="job-type">Full Time</span>
+                    <h3>Staff Administrasi</h3>
+                    <p class="company">Contoh Perusahaan A</p>
+                    <p class="job-location">📍 Wonosobo</p>
+                    <div class="job-footer">
+                        <span>Administrasi</span>
+                        <span>Contoh</span>
+                    </div>
+                </article>
+
+                <article class="job-card"
+                    data-title="Guru Sekolah"
+                    data-company="Contoh Sekolah B"
+                    data-location="Kertek"
+                    data-category="Pendidikan">
+
+                    <span class="job-type">Full Time</span>
+                    <h3>Guru Sekolah</h3>
+                    <p class="company">Contoh Sekolah B</p>
+                    <p class="job-location">📍 Kertek</p>
+                    <div class="job-footer">
+                        <span>Pendidikan</span>
+                        <span>Contoh</span>
+                    </div>
+                </article>
+
+                <article class="job-card"
+                    data-title="Digital Marketing"
+                    data-company="Contoh UMKM C"
+                    data-location="Kalikajar"
+                    data-category="Teknologi">
+
+                    <span class="job-type">Part Time</span>
+                    <h3>Digital Marketing</h3>
+                    <p class="company">Contoh UMKM C</p>
+                    <p class="job-location">📍 Kalikajar</p>
+                    <div class="job-footer">
+                        <span>Teknologi</span>
+                        <span>Contoh</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                Maaf, lowongan yang kamu cari belum ditemukan.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="pasang">
+        <div class="container">
+            <h2>Punya Lowongan Pekerjaan?</h2>
+            <p>Bantu masyarakat Wonosobo menemukan peluang kerja.</p>
+            <a href="mailto:admin@soboloker.com" class="btn-cta">
+                Hubungi SoboLoker
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="tentang">
+        <div class="container footer-content">
+            <a href="#" class="logo">
+                <footer id="tentang">
+    <div class="container footer-content">
+        <a href="#" class="logo footer-logo">
+            <img src="images/logo.png" alt="SoboLoker">
+        </a>
+            <p>Kerja Lokal, Masa Depan Profesional.</p>
+            <p class="copyright">
+                &copy; 2026 SoboLoker. Dibangun untuk Wonosobo.
+            </p>
+        </div>
+    </footer>
+
+    
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- KONFIGURASI SUPABASE -->
+<script src="supabase.js"></script>
+
+<!-- FUNGSI SOB OLOKER -->
+<script>
+const form = document.getElementById("searchForm");
+const keyword = document.getElementById("keyword");
+const locationFilter = document.getElementById("location");
+const jobList = document.getElementById("jobList");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let allJobs = [];
+let selectedCategory = "";
+
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+}
+
+    
+
+// MEMBUAT KARTU LOWONGAN
+function createJobCard(job) {
+    const card = createElement("article", "job-card");
+
+    const type = createElement("span", "job-type",
+        job.employment_type || "Full Time");
+
+    const title = createElement("h3", "", job.title);
+    const company = createElement("p", "company", job.company);
+    const location = createElement("p", "job-location",
+        "📍 " + job.location);
+
+    const footer = createElement("div", "job-footer");
+
+    const category = createElement("span", "", job.category);
+    const verification = createElement(
+        "span", "",
+        job.is_verified ? "✓ Terverifikasi" : "Belum diverifikasi"
+    );
+
+    footer.append(category, verification);
+
+    card.append(type, title, company, location);
+
+    if (job.salary_min || job.salary_max) {
+        const salary = createElement(
+            "p",
+            "company",
+            formatSalary(job.salary_min, job.salary_max)
+        );
+        card.append(salary);
+    }
+
+    card.append(footer);
+
+    // Tombol melamar
+    if (job.application_url) {
+        try {
+            const url = new URL(job.application_url);
+
+            if (url.protocol === "https:" || url.protocol === "http:") {
+                const apply = createElement("a", "btn-cta", "Lamar Sekarang");
+                apply.href = url.href;
+                apply.target = "_blank";
+                apply.rel = "noopener noreferrer";
+                card.append(apply);
+            }
+        } catch (error) {
+            console.warn("Tautan lamaran tidak valid");
+        }
+    }
+
+card.addEventListener("click", () => {
+        showJobDetail(job);
+    });
+
+    return card;
+}
+
+function formatSalary(min, max) {
+    const format = value =>
+        "Rp" + Number(value).toLocaleString("id-ID");
+
+    if (min && max) return format(min) + " - " + format(max);
+    if (min) return "Mulai " + format(min);
+    return "Maksimal " + format(max);
+}
+
+// MENAMPILKAN LOWONGAN
+function renderJobs() {
+    const word = keyword.value.toLowerCase().trim();
+    const location = locationFilter.value.toLowerCase();
+
+    const filteredJobs = allJobs.filter(job => {
+        const matchWord =
+            job.title.toLowerCase().includes(word) ||
+            job.company.toLowerCase().includes(word);
+
+        const matchLocation =
+            !location || job.location.toLowerCase() === location;
+
+        const matchCategory =
+            !selectedCategory ||
+            job.category.toLowerCase() === selectedCategory.toLowerCase();
+
+        return matchWord && matchLocation && matchCategory;
+    });
+
+    jobList.replaceChildren();
+
+    filteredJobs.forEach(job => {
+        jobList.appendChild(createJobCard(job));
+    });
+
+    emptyMessage.hidden = filteredJobs.length !== 0;
+}
+
+// MENGAMBIL DATA DARI DATABASE
+async function loadJobs() {
+    jobList.textContent = "Memuat lowongan pekerjaan...";
+
+    const { data, error } = await supabaseClient
+        .from("jobs")
+        .select(`
+            id, title, company, location, category,
+            employment_type, salary_min, salary_max,
+            application_url, is_verified
+        `)
+        .eq("status", "published")
+        .order("published_at", { ascending: false, nullsFirst: false });
+
+    if (error) {
+        console.error("Database error:", error.message);
+        jobList.textContent = "Gagal memuat lowongan. Silakan coba lagi.";
+        return;
+    }
+
+    allJobs = data || [];
+    renderJobs();
+
+    console.log("Jumlah lowongan ditemukan:", allJobs.length);
+}
+
+// PENCARIAN
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    renderJobs();
+});
+
+// FILTER KATEGORI
+document.querySelectorAll(".category-card").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+
+        document.getElementById("lowongan").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        renderJobs();
+    });
+});
+
+// RESET
+document.getElementById("resetSearch").addEventListener("click", () => {
+    keyword.value = "";
+    locationFilter.value = "";
+    selectedCategory = "";
+    renderJobs();
+});
+
+// JALANKAN WEBSITE
+loadJobs();
+
+// FUNGSI MENAMPILKAN DETAIL LOWONGAN
+function showJobDetail(job) {
+    const overlay = document.createElement("div");
+    overlay.className = "job-detail-overlay";
+
+    const box = document.createElement("div");
+    box.className = "job-detail-box";
+
+   close.addEventListener("click", function(event) {
+    event.stopPropagation();
+    overlay.remove();
+});
+
+    const title = document.createElement("h2");
+    title.textContent = job.title;
+
+    const company = document.createElement("p");
+    company.textContent = "Perusahaan: " + job.company;
+
+    const location = document.createElement("p");
+    location.textContent = "Lokasi: " + job.location;
+
+    const descriptionTitle = document.createElement("h3");
+    descriptionTitle.textContent = "Deskripsi Pekerjaan";
+
+    const description = document.createElement("p");
+    description.textContent = job.description || "Belum tersedia.";
+
+    const requirementsTitle = document.createElement("h3");
+    requirementsTitle.textContent = "Persyaratan";
+
+    const requirements = document.createElement("p");
+    requirements.textContent = job.requirements || "Belum tersedia.";
+
+    box.append(
+        close,
+        title,
+        company,
+        location,
+        descriptionTitle,
+        description,
+        requirementsTitle,
+        requirements
+    );
+
+    overlay.append(box);
+    document.body.append(overlay);
+}
+
+// FUNGSI MENAMPILKAN DETAIL LOWONGAN
+function showJobDetail(job) {
+    const overlay = document.createElement("div");
+    overlay.className = "job-detail-overlay";
+
+    const box = document.createElement("div");
+    box.className = "job-detail-box";
+
+    const close = document.createElement("button");
+    close.textContent = "Tutup";
+    close.onclick = () => overlay.remove();
+
+    const title = document.createElement("h2");
+    title.textContent = job.title;
+
+    const company = document.createElement("p");
+    company.textContent = "Perusahaan: " + job.company;
+
+    const location = document.createElement("p");
+    location.textContent = "Lokasi: " + job.location;
+
+    const descriptionTitle = document.createElement("h3");
+    descriptionTitle.textContent = "Deskripsi Pekerjaan";
+
+    const description = document.createElement("p");
+    description.textContent = job.description || "Belum tersedia.";
+
+    const requirementsTitle = document.createElement("h3");
+    requirementsTitle.textContent = "Persyaratan";
+
+    const requirements = document.createElement("p");
+    requirements.textContent = job.requirements || "Belum tersedia.";
+
+    box.append(
+        close,
+        title,
+        company,
+        location,
+        descriptionTitle,
+        description,
+        requirementsTitle,
+        requirements
+    );
+
+    overlay.append(box);
+    document.body.append(overlay);
+}
+
+</script>
+</body>
+</html>
+
+
+    
+
+</body>
+</html>

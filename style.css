@@ -1,0 +1,578 @@
+
+/* =========================
+   SOB OLOKER - MAIN STYLE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172b42;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid #e9edf2;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #153451;
+}
+
+.logo span {
+    color: #1680d4;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #1680d4;
+}
+
+.btn-nav {
+    background: #1677c8;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #102c47, #1b5681);
+    color: white;
+    padding: 90px 0 100px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #1680d4;
+}
+
+.hero .eyebrow {
+    color: #9dcdf2;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 53px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #73c4ff;
+}
+
+.hero p {
+    color: #d2e1ed;
+    margin-bottom: 30px;
+}
+
+/* SEARCH */
+
+.search-box {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    gap: 10px;
+    box-shadow: 0 10px 30px #00000020;
+}
+
+.search-box input,
+.search-box select {
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 14px;
+    font-size: 14px;
+    color: #243b53;
+    background: white;
+}
+
+.search-box button {
+    border: none;
+    background: #1677c8;
+    color: white;
+    border-radius: 8px;
+    padding: 14px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover,
+.btn-nav:hover {
+    background: #105d9e;
+}
+
+.hero-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #c4d9e9;
+}
+
+/* SECTIONS */
+
+.section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* CATEGORY */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 24px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #243b53;
+    transition: 0.2s;
+}
+
+.category-card span {
+    font-size: 30px;
+}
+
+.category-card strong {
+    font-size: 13px;
+}
+
+.category-card:hover {
+    border-color: #1680d4;
+    background: #f1f8ff;
+    transform: translateY(-3px);
+}
+
+/* JOB LIST */
+
+.jobs-section {
+    background: #f6f8fb;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.job-card {
+    background: white;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #17324d12;
+}
+
+.job-type {
+    display: inline-block;
+    background: #e9f5ff;
+    color: #1677c8;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.job-card h3 {
+    font-size: 19px;
+    margin: 15px 0 5px;
+}
+
+.company,
+.job-location {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.job-footer {
+    border-top: 1px solid #edf0f4;
+    padding-top: 15px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #1677c8;
+}
+
+.reset-btn {
+    border: 1px solid #dce4ec;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: #456;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #718096;
+}
+
+/* CTA */
+
+.cta {
+    background: #eaf5ff;
+    padding: 65px 0;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.cta p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.btn-cta {
+    display: inline-block;
+    background: #1677c8;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102c47;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    color: #b9ccdc;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.copyright {
+    margin-top: 25px;
+    border-top: 1px solid #ffffff20;
+    padding-top: 20px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 850px) {
+    nav {
+        gap: 13px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .job-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .nav-content {
+        min-height: 65px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .btn-nav {
+        font-size: 11px;
+        padding: 9px 11px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .search-box input,
+    .search-box select,
+    .search-box button {
+        width: 100%;
+        border-bottom: 1px solid #edf0f4;
+    }
+
+    .section {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-card {
+        padding: 20px;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+}
+
+
+
+/* DETAIL LOWONGAN */
+.job-card {
+    cursor: pointer;
+}
+
+.job-card .btn-cta {
+    position: relative;
+    z-index: 2;
+}
+
+.job-detail-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.job-detail-box {
+    background: white;
+    color: #222;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.job-detail-box h2 {
+    margin-bottom: 10px;
+}
+
+.job-detail-box p {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.job-detail-close {
+    float: right;
+    border: none;
+    background: #eee;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.job-detail-apply {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #087f5b;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* TOMBOL TUTUP DETAIL */
+.job-detail-close {
+    float: right;
+    border: none;
+    background: #e9ecef;
+    color: #333;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.job-detail-close:hover {
+    background: #ced4da;
+}
+
+/* MEMPERINDAH HALAMAN DETAIL LOWONGAN */
+
+.job-detail-box {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.job-detail-box h2 {
+    font-size: 26px;
+    color: #087f5b;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.job-detail-box h3 {
+    font-size: 18px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #087f5b;
+}
+
+.job-detail-box p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.job-detail-apply {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.job-detail-apply:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.footer-logo img {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
