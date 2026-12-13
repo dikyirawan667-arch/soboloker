@@ -580,45 +580,25 @@ footer p {
 
 
 
-/* ==============================
-   AFFILIATE SHOPEE SOBOL0KER
-============================== */
 
-.affiliate-section {
-    padding: 45px 0;
-    background: #fff;
-}
-
-.affiliate-heading {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.affiliate-heading span {
-    color: #ee4d2d;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.affiliate-heading h2 {
-    font-size: 26px;
-    margin: 8px 0;
-    color: #222;
-}
-
-.affiliate-heading p {
-    color: #777;
-    font-size: 14px;
-}
+/* AFFILIATE AUTO SLIDER */
 
 .affiliate-banner-wrapper {
     overflow: hidden;
     border-radius: 16px;
 }
 
-.affiliate-banner {
+.affiliate-slider {
+    display: flex;
+    width: 100%;
+    transition: transform 0.7s ease-in-out;
+}
+
+.affiliate-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
     min-height: 230px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     padding: 35px 45px;
@@ -629,7 +609,7 @@ footer p {
     overflow: hidden;
 }
 
-.affiliate-banner::after {
+.affiliate-slide::after {
     content: "SHOP";
     position: absolute;
     right: 35px;
@@ -639,72 +619,25 @@ footer p {
     color: rgba(255,255,255,0.12);
 }
 
-.affiliate-banner-content {
+.affiliate-slide .affiliate-banner-content {
     position: relative;
     z-index: 1;
     max-width: 500px;
 }
 
-.affiliate-label {
-    display: inline-block;
-    background: white;
-    color: #ee4d2d;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 800;
-}
-
-.affiliate-banner h3 {
-    font-size: 30px;
-    margin: 15px 0 8px;
-    color: white;
-}
-
-.affiliate-banner p {
-    font-size: 14px;
-    margin-bottom: 22px;
-    color: white;
-}
-
-.affiliate-banner a {
-    display: inline-block;
-    background: white;
-    color: #ee4d2d;
-    text-decoration: none;
-    padding: 12px 22px;
-    border-radius: 8px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.affiliate-banner a:hover {
-    background: #222;
-    color: white;
-}
-
-/* RESPONSIVE HP */
-
 @media (max-width: 600px) {
-    .affiliate-section {
-        padding: 30px 0;
-    }
-
-    .affiliate-heading h2 {
-        font-size: 21px;
-    }
-
-    .affiliate-banner {
+    .affiliate-slide {
         min-height: 210px;
         padding: 25px 22px;
     }
 
-    .affiliate-banner h3 {
+    .affiliate-slide h3 {
         font-size: 23px;
     }
 
-    .affiliate-banner::after {
+    .affiliate-slide::after {
         font-size: 90px;
         right: 10px;
     }
 }
+
