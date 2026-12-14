@@ -534,57 +534,72 @@ function updateJobStatistics(jobs) {
 // JALANKAN WEBSITE
 loadJobs();
 
+
+
+// FUNGSI MENAMPILKAN DETAIL LOWONGAN
+
 // FUNGSI MENAMPILKAN DETAIL LOWONGAN
 function showJobDetail(job) {
+
     const overlay = document.createElement("div");
     overlay.className = "job-detail-overlay";
 
     const box = document.createElement("div");
     box.className = "job-detail-box";
 
-   close.addEventListener("click", function(event) {
-    event.stopPropagation();
-    overlay.remove();
-});
-
+    // JUDUL
     const title = document.createElement("h2");
-    title.textContent = job.title;
+    title.textContent = "Buka Detail Lowongan";
 
-    const company = document.createElement("p");
-    company.textContent = "Perusahaan: " + job.company;
+    // PESAN
+    const message = document.createElement("p");
+    message.textContent =
+        "Untuk mendukung pengembangan SoboLoker kunjungi Shopee Affiliate kami.";
 
-    const location = document.createElement("p");
-    location.textContent = "Lokasi: " + job.location;
+    // TOMBOL SHOPEE
+    const affiliateButton = document.createElement("button");
+    affiliateButton.textContent = "Kunjungi Shopee Affiliate";
 
-    const descriptionTitle = document.createElement("h3");
-    descriptionTitle.textContent = "Deskripsi Pekerjaan";
+    affiliateButton.onclick = () => {
+        window.open(
+            "https://s.shopee.co.id/5fr5YeXqLf",
+            "_blank",
+            "noopener,noreferrer"
+        );
 
-    const description = document.createElement("p");
-    description.textContent = job.description || "Belum tersedia.";
+        // Buka detail setelah pengunjung kembali dan mengeklik lagi
+        overlay.remove();
 
-    const requirementsTitle = document.createElement("h3");
-    requirementsTitle.textContent = "Persyaratan";
+        const continueButton = document.createElement("button");
+        continueButton.textContent = "Buka Detail Pekerjaan";
+        continueButton.onclick = () => {
+            overlay.remove();
+            showActualJobDetail(job);
+        };
 
-    const requirements = document.createElement("p");
-    requirements.textContent = job.requirements || "Belum tersedia.";
+        box.replaceChildren(continueButton);
+    };
+
+    // TOMBOL TUTUP
+    const close = document.createElement("button");
+    close.textContent = "Tutup";
+    close.onclick = () => overlay.remove();
 
     box.append(
-        close,
         title,
-        company,
-        location,
-        descriptionTitle,
-        description,
-        requirementsTitle,
-        requirements
+        message,
+        affiliateButton,
+        close
     );
 
     overlay.append(box);
     document.body.append(overlay);
 }
 
-// FUNGSI MENAMPILKAN DETAIL LOWONGAN
-function showJobDetail(job) {
+
+// DETAIL PEKERJAAN ASLI
+function showActualJobDetail(job) {
+
     const overlay = document.createElement("div");
     overlay.className = "job-detail-overlay";
 
@@ -630,6 +645,7 @@ function showJobDetail(job) {
     overlay.append(box);
     document.body.append(overlay);
 }
+
 
 </script>
 
