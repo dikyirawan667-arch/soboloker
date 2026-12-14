@@ -539,13 +539,20 @@ loadJobs();
 // FUNGSI MENAMPILKAN DETAIL LOWONGAN
 
 // FUNGSI MENAMPILKAN DETAIL LOWONGAN
+
+// POPUP SHOPEE AFFILIATE
 function showJobDetail(job) {
 
     const overlay = document.createElement("div");
-    overlay.className = "job-detail-overlay";
+    overlay.className = "job-detail-overlay affiliate-overlay";
 
     const box = document.createElement("div");
-    box.className = "job-detail-box";
+    box.className = "job-detail-box affiliate-popup";
+
+    // IKON
+    const icon = document.createElement("div");
+    icon.className = "affiliate-icon";
+    icon.textContent = "🛍️";
 
     // JUDUL
     const title = document.createElement("h2");
@@ -553,12 +560,19 @@ function showJobDetail(job) {
 
     // PESAN
     const message = document.createElement("p");
+    message.className = "affiliate-message";
     message.textContent =
-        "Untuk mendukung pengembangan SoboLoker kunjungi Shopee Affiliate kami.";
+        "Untuk mendukung pengembangan SoboLoker, kunjungi Shopee Affiliate kami.";
+
+    // LABEL
+    const label = document.createElement("small");
+    label.className = "affiliate-label";
+    label.textContent = "Tautan Afiliasi";
 
     // TOMBOL SHOPEE
     const affiliateButton = document.createElement("button");
-    affiliateButton.textContent = "Kunjungi Shopee Affiliate";
+    affiliateButton.className = "affiliate-button";
+    affiliateButton.textContent = "🛒 Kunjungi Shopee Affiliate";
 
     affiliateButton.onclick = () => {
         window.open(
@@ -566,6 +580,30 @@ function showJobDetail(job) {
             "_blank",
             "noopener,noreferrer"
         );
+
+        overlay.remove();
+        showActualJobDetail(job);
+    };
+
+    // TOMBOL TUTUP
+    const close = document.createElement("button");
+    close.className = "affiliate-close";
+    close.textContent = "Tutup";
+    close.onclick = () => overlay.remove();
+
+    box.append(
+        icon,
+        title,
+        message,
+        label,
+        affiliateButton,
+        close
+    );
+
+    overlay.append(box);
+    document.body.append(overlay);
+}
+
 
         // Buka detail setelah pengunjung kembali dan mengeklik lagi
         overlay.remove();
