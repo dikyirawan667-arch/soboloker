@@ -912,42 +912,68 @@ footer p {
 }
 
 
-/* POPUP SHOPEE AFFILIATE */
+
+/* ==========================
+   POPUP SHOPEE SOB OLOKER
+========================== */
+
+.affiliate-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 9999;
+}
+
 .affiliate-popup {
-    text-align: center;
-    padding: 28px 24px;
-    max-width: 420px;
     width: 100%;
-    margin: auto;
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 32px 26px;
+    border-radius: 18px;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.18);
 }
 
-.affiliate-popup h2 {
-    font-size: 23px;
-    color: #172b42;
-    margin-bottom: 14px;
-}
-
-.affiliate-popup .affiliate-icon {
+.affiliate-icon {
     font-size: 42px;
     margin-bottom: 12px;
 }
 
-.affiliate-popup .affiliate-message {
-    color: #64748b;
+.affiliate-popup h2 {
+    font-size: 23px;
+    color: #16815f;
+    margin: 0 0 12px;
+}
+
+.affiliate-message {
     font-size: 14px;
     line-height: 1.7;
-    margin-bottom: 24px;
+    color: #64748b;
+    margin: 0 0 18px;
+}
+
+.affiliate-label {
+    display: inline-block;
+    background: #fff1eb;
+    color: #ee4d2d;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 20px;
 }
 
 .affiliate-button {
     display: block;
     width: 100%;
+    padding: 14px 12px;
     border: none;
-    border-radius: 9px;
-    padding: 13px 18px;
+    border-radius: 10px;
     background: #ee4d2d;
-    color: white;
-    font-size: 15px;
+    color: #ffffff;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
@@ -959,12 +985,30 @@ footer p {
 }
 
 .affiliate-close {
-    margin-top: 12px;
+    display: inline-block;
+    margin-top: 14px;
     padding: 9px 20px;
     border: none;
     border-radius: 8px;
     background: #f1f5f9;
-    color: #475569;
+    color: #64748b;
+    font-size: 13px;
     cursor: pointer;
 }
+
+.affiliate-close:hover {
+    background: #e2e8f0;
+}
+
+@media (max-width: 480px) {
+    .affiliate-popup {
+        padding: 27px 20px;
+        max-width: 100%;
+    }
+
+    .affiliate-popup h2 {
+        font-size: 21px;
+    }
+}
+
 
