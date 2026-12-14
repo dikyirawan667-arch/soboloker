@@ -478,17 +478,26 @@ document.getElementById("resetSearch").addEventListener("click", () => {
 });
 
 
+
 function updateJobStatistics(jobs) {
 
-    // Total lowongan aktif
-    document.getElementById("totalJobsAktif").textContent =
-        jobs.length;
+    // TOTAL LOWONGAN AKTIF
+    const totalAktif = jobs.length;
 
-    // Total pernah diunggah sementara
-    document.getElementById("totalJobsSemua").textContent =
-        jobs.length;
+    // ANIMASI ANGKA
+    animateCounter(
+        document.getElementById("totalJobsAktif"),
+        totalAktif
+    );
 
-    // Jumlah lowongan setiap kategori
+    // TOTAL PERNAH DIUNGGAH
+    // Untuk sementara masih memakai jumlah data published
+    animateCounter(
+        document.getElementById("totalJobsSemua"),
+        totalAktif
+    );
+
+    // JUMLAH LOWONGAN SETIAP KATEGORI
     document.querySelectorAll(".category-card").forEach(button => {
 
         const category = button.dataset.category;
@@ -505,6 +514,7 @@ function updateJobStatistics(jobs) {
 
     });
 }
+
 
     
 // JALANKAN WEBSITE
