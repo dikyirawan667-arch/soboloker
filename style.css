@@ -911,3 +911,60 @@ footer p {
     }
 }
 
+
+/* POPUP SHOPEE AFFILIATE */
+.affiliate-popup {
+    text-align: center;
+    padding: 28px 24px;
+    max-width: 420px;
+    width: 100%;
+    margin: auto;
+}
+
+.affiliate-popup h2 {
+    font-size: 23px;
+    color: #172b42;
+    margin-bottom: 14px;
+}
+
+.affiliate-popup .affiliate-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.affiliate-popup .affiliate-message {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.affiliate-button {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 18px;
+    background: #ee4d2d;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.affiliate-button:hover {
+    background: #d94325;
+    transform: translateY(-2px);
+}
+
+.affiliate-close {
+    margin-top: 12px;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    cursor: pointer;
+}
+
