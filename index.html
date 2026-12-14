@@ -408,25 +408,19 @@ function formatSalary(min, max) {
 // MENAMPILKAN LOWONGAN
 function renderJobs() {
     const word = keyword.value.toLowerCase().trim();
-    const location = locationFilter.value.toLowerCase().trim();
+    const location = locationFilter.value.toLowerCase();
 
     const filteredJobs = allJobs.filter(job => {
-
-        const title = (job.title || "").toLowerCase();
-        const company = (job.company || "").toLowerCase();
-        const jobLocation = (job.location || "").toLowerCase();
-        const category = (job.category || "").toLowerCase();
-
         const matchWord =
-            title.includes(word) ||
-            company.includes(word);
+            job.title.toLowerCase().includes(word) ||
+            job.company.toLowerCase().includes(word);
 
         const matchLocation =
-            !location || jobLocation.includes(location);
+            !location || job.location.toLowerCase() === location;
 
         const matchCategory =
             !selectedCategory ||
-            category === selectedCategory.toLowerCase();
+            job.category.toLowerCase() === selectedCategory.toLowerCase();
 
         return matchWord && matchLocation && matchCategory;
     });
@@ -439,6 +433,26 @@ function renderJobs() {
 
     emptyMessage.hidden = filteredJobs.length !== 0;
 }
+
+// MENGAMBIL DATA DARI DATABASE
+async function loadJobs() {
+    jobList.textContent = "Memuat lowongan pekerjaan...";
+
+    const { data, error } = await supabaseClient
+        .from("jobs")
+        .select(`
+            id, title, company, location, category,
+            employment_type, salary_min, salary_max,
+            application_url, is_verified
+        `)
+        .eq("status", "published")
+        .order("published_at", { ascending: false, nullsFirst: false });
+
+    if (error) {
+        console.error("Database error:", error.message);
+        jobList.textContent = "Gagal memuat lowongan. Silakan coba lagi.";
+        return;
+    }
 
 
     allJobs = data || [];
