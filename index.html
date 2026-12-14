@@ -442,6 +442,9 @@ async function loadJobs() {
     }
 
     allJobs = data || [];
+    // UPDATE STATISTIK LOWONGAN
+    updateJobStatistics(allJobs);
+    
     renderJobs();
 
     console.log("Jumlah lowongan ditemukan:", allJobs.length);
@@ -474,6 +477,36 @@ document.getElementById("resetSearch").addEventListener("click", () => {
     renderJobs();
 });
 
+
+function updateJobStatistics(jobs) {
+
+    // Total lowongan aktif
+    document.getElementById("totalJobsAktif").textContent =
+        jobs.length;
+
+    // Total pernah diunggah sementara
+    document.getElementById("totalJobsSemua").textContent =
+        jobs.length;
+
+    // Jumlah lowongan setiap kategori
+    document.querySelectorAll(".category-card").forEach(button => {
+
+        const category = button.dataset.category;
+
+        const total = jobs.filter(job =>
+            (job.category || "").toLowerCase() === category.toLowerCase()
+        ).length;
+
+        const count = button.querySelector(".category-count");
+
+        if (count) {
+            count.textContent = total + " Lowongan";
+        }
+
+    });
+}
+
+    
 // JALANKAN WEBSITE
 loadJobs();
 
