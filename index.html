@@ -1,22 +1,232 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SoboLoker adalah portal informasi lowongan kerja Wonosobo dan sekitarnya.">
+    <meta name="theme-color" content="#16815f">
+
     <title>SoboLoker - Lowongan Kerja Wonosobo</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- STYLE POPUP AFFILIATE -->
+    <style>
+        .affiliate-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .affiliate-popup {
+            width: 100%;
+            max-width: 410px;
+            padding: 32px 26px;
+            border-radius: 20px;
+            background: #fff;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+            animation: popupShow .25s ease;
+        }
+
+        @keyframes popupShow {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .affiliate-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff1eb;
+            border-radius: 50%;
+            font-size: 34px;
+        }
+
+        .affiliate-popup h2 {
+            margin: 0 0 12px;
+            color: #16815f;
+            font-size: 23px;
+        }
+
+        .affiliate-message {
+            margin: 0 0 16px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .affiliate-label {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #fff1eb;
+            color: #ee4d2d;
+            font-size: 11px;
+        }
+
+        .affiliate-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #ee4d2d;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .affiliate-button:hover {
+            background: #d94325;
+            transform: translateY(-2px);
+        }
+
+        .affiliate-close {
+            margin-top: 13px;
+            padding: 9px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .affiliate-close:hover {
+            background: #e2e8f0;
+        }
+
+        .job-detail-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, .65);
+        }
+
+        .job-detail-box {
+            width: 100%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 15px 45px rgba(0,0,0,.2);
+        }
+
+        .job-detail-box h2 {
+            color: #16815f;
+            margin-bottom: 18px;
+        }
+
+        .job-detail-box h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: #172b42;
+        }
+
+        .job-detail-box p {
+            line-height: 1.7;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .job-detail-box button {
+            cursor: pointer;
+        }
+
+        .detail-close {
+            display: block;
+            margin-top: 22px;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #16815f;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .affiliate-popup {
+                padding: 27px 20px;
+            }
+
+            .affiliate-popup h2 {
+                font-size: 21px;
+            }
+
+            .job-detail-box {
+                padding: 22px 18px;
+            }
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed;
+            width: 58px;
+            height: 58px;
+            right: 22px;
+            bottom: 22px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,.25);
+            z-index: 9999;
+            text-decoration: none;
+            transition: transform .2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .whatsapp-float {
+                width: 54px;
+                height: 54px;
+                right: 16px;
+                bottom: 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- NAVBAR -->
     <header class="navbar">
         <div class="container nav-content">
-           <a href="#" class="logo">
-    <img src="images/logo.png" alt="SoboLoker">
-</a>
+
+            <a href="#beranda" class="logo">
+                <img src="images/logo.png" alt="SoboLoker">
+            </a>
 
             <nav>
                 <a href="#beranda">Beranda</a>
@@ -26,15 +236,19 @@
             </nav>
 
             <a href="#pasang" class="btn-nav">Pasang Lowongan</a>
+
         </div>
     </header>
+
 
     <!-- HERO -->
     <section class="hero" id="beranda">
         <div class="container hero-content">
+
             <span class="eyebrow">PORTAL KERJA LOKAL WONOSOBO</span>
 
-            <h1>Temukan Pekerjaan<br>
+            <h1>
+                Temukan Pekerjaan<br>
                 <span>Impianmu di Wonosobo.</span>
             </h1>
 
@@ -43,727 +257,741 @@
                 terbaik di Wonosobo dan sekitarnya.
             </p>
 
-            <!-- SEARCH -->
+            <!-- PENCARIAN -->
             <form class="search-box" id="searchForm">
-                <input type="text" id="keyword"
-                    placeholder="Posisi atau nama perusahaan...">
 
-              
-<select id="location">
-                     <option value="">Semua Wilayah</option>
-    <option value="Wonosobo">Wonosobo</option>
-    <option value="Kertek">Kertek</option>
-    <option value="Kalikajar">Kalikajar</option>
-    <option value="Selomerto">Selomerto</option>
-    <option value="Leksono">Leksono</option>
-    <option value="Sukoharjo">Sukoharjo</option>
-    <option value="Sapuran">Sapuran</option>
-    <option value="Kepil">Kepil</option>
-    <option value="Kaliwiro">Kaliwiro</option>
-    <option value="Wadaslintang">Wadaslintang</option>
-    <option value="Kalibawang">Kalibawang</option>
-    <option value="Watumalang">Watumalang</option>
-    <option value="Mojotengah">Mojotengah</option>
-    <option value="Garung">Garung</option>
-    <option value="Kejajar">Kejajar</option>
+                <input
+                    type="text"
+                    id="keyword"
+                    placeholder="Posisi atau nama perusahaan..."
+                >
+
+                <select id="location">
+                    <option value="">Semua Wilayah</option>
+                    <option value="Wonosobo">Wonosobo</option>
+                    <option value="Kertek">Kertek</option>
+                    <option value="Kalikajar">Kalikajar</option>
+                    <option value="Selomerto">Selomerto</option>
+                    <option value="Leksono">Leksono</option>
+                    <option value="Sukoharjo">Sukoharjo</option>
+                    <option value="Sapuran">Sapuran</option>
+                    <option value="Kepil">Kepil</option>
+                    <option value="Kaliwiro">Kaliwiro</option>
+                    <option value="Wadaslintang">Wadaslintang</option>
+                    <option value="Kalibawang">Kalibawang</option>
+                    <option value="Watumalang">Watumalang</option>
+                    <option value="Mojotengah">Mojotengah</option>
+                    <option value="Garung">Garung</option>
+                    <option value="Kejajar">Kejajar</option>
                 </select>
 
                 <button type="submit">Cari Lowongan</button>
+
             </form>
 
             <div class="hero-note">
                 Cari kerja lebih mudah, dekat dengan rumah.
             </div>
+
         </div>
     </section>
 
 
-  
-<!-- KATEGORI -->
-<section class="section container" id="kategori">
+    <!-- KATEGORI DAN STATISTIK -->
+    <section class="section container" id="kategori">
 
-    <div class="section-heading">
-        <div>
-            <span class="eyebrow">PILIH BIDANGMU</span>
-            <h2>Kategori Pekerjaan</h2>
-        </div>
-    </div>
-
-    <!-- STATISTIK LOWONGAN -->
-    <div class="job-statistics">
-
-        <div class="stat-card">
-            <span>🟢</span>
+        <div class="section-heading">
             <div>
-                <strong id="totalJobsAktif">0</strong>
-                <small>Total Jobs Aktif</small>
+                <span class="eyebrow">PILIH BIDANGMU</span>
+                <h2>Kategori Pekerjaan</h2>
             </div>
         </div>
 
-        <div class="stat-card">
-            <span>📊</span>
-            <div>
-                <strong id="totalJobsSemua">0</strong>
-                <small>Total Pernah Diunggah</small>
+        <!-- STATISTIK -->
+        <div class="job-statistics">
+
+            <div class="stat-card">
+                <span>🟢</span>
+                <div>
+                    <strong id="totalJobsAktif">0</strong>
+                    <small>Total Jobs Aktif</small>
+                </div>
             </div>
+
+            <div class="stat-card">
+                <span>📊</span>
+                <div>
+                    <strong id="totalJobsSemua">0</strong>
+                    <small>Total Pernah Diunggah</small>
+                </div>
+            </div>
+
         </div>
 
-    </div>
+        <!-- DAFTAR KATEGORI -->
+        <div class="category-grid">
 
-    <!-- DAFTAR KATEGORI -->
-    <div class="category-grid">
+            <button class="category-card" data-category="Administrasi">
+                <span>📋</span>
+                <strong>Administrasi</strong>
+                <small class="category-count">0 Lowongan</small>
+            </button>
 
-        <button class="category-card" data-category="Administrasi">
-            <span>📋</span>
-            <strong>Administrasi</strong>
-            <small class="category-count">0 Lowongan</small>
-        </button>
+            <button class="category-card" data-category="Pendidikan">
+                <span>📚</span>
+                <strong>Pendidikan</strong>
+                <small class="category-count">0 Lowongan</small>
+            </button>
 
-        <button class="category-card" data-category="Pendidikan">
-            <span>📚</span>
-            <strong>Pendidikan</strong>
-            <small class="category-count">0 Lowongan</small>
-        </button>
+            <button class="category-card" data-category="Kesehatan">
+                <span>🏥</span>
+                <strong>Kesehatan</strong>
+                <small class="category-count">0 Lowongan</small>
+            </button>
 
-        <button class="category-card" data-category="Kesehatan">
-            <span>🏥</span>
-            <strong>Kesehatan</strong>
-            <small class="category-count">0 Lowongan</small>
-        </button>
+            <button class="category-card" data-category="Teknologi">
+                <span>💻</span>
+                <strong>Teknologi</strong>
+                <small class="category-count">0 Lowongan</small>
+            </button>
 
-        <button class="category-card" data-category="Teknologi">
-            <span>💻</span>
-            <strong>Teknologi</strong>
-            <small class="category-count">0 Lowongan</small>
-        </button>
+            <button class="category-card" data-category="Penjualan">
+                <span>🛍️</span>
+                <strong>Penjualan</strong>
+                <small class="category-count">0 Lowongan</small>
+            </button>
 
-        <button class="category-card" data-category="Penjualan">
-            <span>🛍️</span>
-            <strong>Penjualan</strong>
-            <small class="category-count">0 Lowongan</small>
-        </button>
+            <button class="category-card" data-category="Lainnya">
+                <span>💼</span>
+                <strong>Lainnya</strong>
+                <small class="category-count">0 Lowongan</small>
+            </button>
 
-        <button class="category-card" data-category="Lainnya">
-            <span>💼</span>
-            <strong>Lainnya</strong>
-            <small class="category-count">0 Lowongan</small>
-        </button>
-
-    </div>
-
-</section>
+        </div>
+    </section>
 
 
     <!-- LOWONGAN -->
     <section class="section jobs-section" id="lowongan">
         <div class="container">
+
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">PELUANG TERBARU</span>
                     <h2>Lowongan Pekerjaan</h2>
                     <p>Temukan pekerjaan yang sesuai dengan kemampuanmu.</p>
                 </div>
-                <button class="reset-btn" id="resetSearch">Reset pencarian</button>
+
+                <button class="reset-btn" id="resetSearch">
+                    Reset pencarian
+                </button>
             </div>
 
             <div class="job-grid" id="jobList">
-
-                <article class="job-card"
-                    data-title="Staff Administrasi"
-                    data-company="Contoh Perusahaan A"
-                    data-location="Wonosobo"
-                    data-category="Administrasi">
-
-                    <span class="job-type">Full Time</span>
-                    <h3>Staff Administrasi</h3>
-                    <p class="company">Contoh Perusahaan A</p>
-                    <p class="job-location">📍 Wonosobo</p>
-                    <div class="job-footer">
-                        <span>Administrasi</span>
-                        <span>Contoh</span>
-                    </div>
-                </article>
-
-                <article class="job-card"
-                    data-title="Guru Sekolah"
-                    data-company="Contoh Sekolah B"
-                    data-location="Kertek"
-                    data-category="Pendidikan">
-
-                    <span class="job-type">Full Time</span>
-                    <h3>Guru Sekolah</h3>
-                    <p class="company">Contoh Sekolah B</p>
-                    <p class="job-location">📍 Kertek</p>
-                    <div class="job-footer">
-                        <span>Pendidikan</span>
-                        <span>Contoh</span>
-                    </div>
-                </article>
-
-                <article class="job-card"
-                    data-title="Digital Marketing"
-                    data-company="Contoh UMKM C"
-                    data-location="Kalikajar"
-                    data-category="Teknologi">
-
-                    <span class="job-type">Part Time</span>
-                    <h3>Digital Marketing</h3>
-                    <p class="company">Contoh UMKM C</p>
-                    <p class="job-location">📍 Kalikajar</p>
-                    <div class="job-footer">
-                        <span>Teknologi</span>
-                        <span>Contoh</span>
-                    </div>
-                </article>
-
+                <p>Memuat lowongan pekerjaan...</p>
             </div>
 
             <p id="emptyMessage" class="empty-message" hidden>
                 Maaf, lowongan yang kamu cari belum ditemukan.
             </p>
+
         </div>
     </section>
 
 
+    <!-- AFFILIATE SHOPEE -->
+    <section class="affiliate-section" id="promo">
+        <div class="container">
 
-<!-- AFFILIATE SHOPEE -->
-<section class="affiliate-section" id="promo">
-    <div class="container">
-        <div class="affiliate-heading">
-            <span>REKOMENDASI PRODUK</span>
-            <h2>Promo Pilihan SoboLoker</h2>
-            <p>Temukan produk menarik dengan penawaran spesial.</p>
-        </div>
-
-       
-<div class="affiliate-banner-wrapper">
-    <div class="affiliate-slider" id="affiliate-slider">
-
-        <div class="affiliate-slide">
-            <div class="affiliate-banner-content">
-                <span class="affiliate-label">PROMO SHOPEE</span>
-                <h3>Belanja Produk Favoritmu!</h3>
-                <p>Temukan berbagai produk pilihan melalui SoboLoker.</p>
-                <a href="https://shopee.co.id/" target="_blank">
-                    Belanja Sekarang →
-                </a>
+            <div class="affiliate-heading">
+                <span>REKOMENDASI PRODUK</span>
+                <h2>Promo Pilihan SoboLoker</h2>
+                <p>Temukan produk menarik dengan penawaran spesial.</p>
             </div>
-        </div>
 
-        <div class="affiliate-slide">
-            <div class="affiliate-banner-content">
-                <span class="affiliate-label">REKOMENDASI</span>
-                <h3>Produk Pilihan Minggu Ini!</h3>
-                <p>Temukan produk menarik dengan harga terbaik.</p>
-                <a href="https://shopee.co.id/" target="_blank">
-                    Lihat Produk →
-                </a>
+            <div class="affiliate-banner-wrapper">
+
+                <div class="affiliate-slider" id="affiliate-slider">
+
+                    <div class="affiliate-slide">
+                        <div class="affiliate-banner-content">
+                            <span class="affiliate-label">PROMO SHOPEE</span>
+                            <h3>Belanja Produk Favoritmu!</h3>
+                            <p>Temukan berbagai produk pilihan melalui SoboLoker.</p>
+                            <a href="https://s.shopee.co.id/5fr5YeXqLf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Belanja Sekarang →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="affiliate-slide">
+                        <div class="affiliate-banner-content">
+                            <span class="affiliate-label">REKOMENDASI</span>
+                            <h3>Produk Pilihan Minggu Ini!</h3>
+                            <p>Temukan produk menarik dengan harga terbaik.</p>
+                            <a href="https://s.shopee.co.id/5fr5YeXqLf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Lihat Produk →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="affiliate-slide">
+                        <div class="affiliate-banner-content">
+                            <span class="affiliate-label">BELANJA CERDAS</span>
+                            <h3>Temukan Promo Menarik!</h3>
+                            <p>Jelajahi berbagai penawaran menarik di Shopee.</p>
+                            <a href="https://s.shopee.co.id/5fr5YeXqLf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Cek Promo →
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
             </div>
+
+            <p class="affiliate-disclosure">
+                Beberapa tautan merupakan tautan afiliasi. SoboLoker
+                berpotensi memperoleh komisi jika terjadi pembelian.
+            </p>
+
         </div>
-
-        <div class="affiliate-slide">
-            <div class="affiliate-banner-content">
-                <span class="affiliate-label">BELANJA CERDAS</span>
-                <h3>Temukan Promo Menarik!</h3>
-                <p>Jelajahi berbagai penawaran menarik di Shopee.</p>
-                <a href="https://shopee.co.id/" target="_blank">
-                    Cek Promo →
-                </a>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-</section>
-<!-- END AFFILIATE SHOPEE -->
+    </section>
 
 
-
-    
-    <!-- CTA -->
+    <!-- CTA PASANG LOWONGAN -->
     <section class="cta" id="pasang">
         <div class="container">
+
             <h2>Punya Lowongan Pekerjaan?</h2>
             <p>Bantu masyarakat Wonosobo menemukan peluang kerja.</p>
-            <a href="https://wa.me/6281515840886?text=Halo%20Admin%20SoboLoker,%20saya%20ingin%20memasang%20lowongan%20pekerjaan." 
-   class="btn-cta" target="_blank">
-    Hubungi SoboLoker
-    </a>
+
+            <a
+                href="https://wa.me/6281515840886?text=Halo%20Admin%20SoboLoker,%20saya%20ingin%20memasang%20lowongan%20pekerjaan."
+                class="btn-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Hubungi SoboLoker
+            </a>
+
         </div>
     </section>
+
 
     <!-- FOOTER -->
     <footer id="tentang">
         <div class="container footer-content">
-            <a href="#" class="logo">
-                <footer id="tentang">
-    <div class="container footer-content">
-        <a href="#" class="logo footer-logo">
-            <img src="images/logo footer.png" alt="SoboLoker">
-        </a>
+
+            <a href="#beranda" class="logo footer-logo">
+                <img src="images/logo footer.png" alt="SoboLoker">
+            </a>
+
             <p>Kerja Lokal, Masa Depan Profesional.</p>
+
             <p class="copyright">
                 &copy; 2026 SoboLoker. Dibangun untuk Wonosobo.
             </p>
+
         </div>
     </footer>
 
-    
-<!-- SUPABASE LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- KONFIGURASI SUPABASE -->
-<script src="supabase.js"></script>
+    <!-- WHATSAPP FLOAT -->
+    <a
+        href="https://wa.me/6281515840886?text=Halo%20Admin%20SoboLoker%2C%20saya%20ingin%20bertanya."
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Hubungi SoboLoker melalui WhatsApp"
+    >
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor">
+            <path d="M16 3C8.83 3 3 8.83 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.64-1.7A12.9 12.9 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-2 0-3.96-.54-5.66-1.57l-.4-.24-3.94 1.01 1.05-3.84-.26-.42A10.65 10.65 0 1 1 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.57-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.67s1.15 3.09 1.31 3.3c.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
+        </svg>
+    </a>
 
-<!-- FUNGSI SOB OLOKER -->
-<script>
-const form = document.getElementById("searchForm");
-const keyword = document.getElementById("keyword");
-const locationFilter = document.getElementById("location");
-const jobList = document.getElementById("jobList");
-const emptyMessage = document.getElementById("emptyMessage");
 
-let allJobs = [];
-let selectedCategory = "";
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-function createElement(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-}
+    <!-- KONFIGURASI SUPABASE -->
+    <script src="supabase.js"></script>
 
-    
+    <!-- ANIMASI STATISTIK -->
+    <script src="statistik.js"></script>
 
-// MEMBUAT KARTU LOWONGAN
-function createJobCard(job) {
-    const card = createElement("article", "job-card");
 
-    const type = createElement("span", "job-type",
-        job.employment_type || "Full Time");
+    <!-- JAVASCRIPT UTAMA SOB OLOKER -->
+    <script>
 
-    const title = createElement("h3", "", job.title);
-    const company = createElement("p", "company", job.company);
-    const location = createElement("p", "job-location",
-        "📍 " + job.location);
+        const form = document.getElementById("searchForm");
+        const keyword = document.getElementById("keyword");
+        const locationFilter = document.getElementById("location");
+        const jobList = document.getElementById("jobList");
+        const emptyMessage = document.getElementById("emptyMessage");
 
-    const footer = createElement("div", "job-footer");
+        let allJobs = [];
+        let selectedCategory = "";
 
-    const category = createElement("span", "", job.category);
-    const verification = createElement(
-        "span", "",
-        job.is_verified ? "✓ Terverifikasi" : "Belum diverifikasi"
-    );
 
-    footer.append(category, verification);
+        // MEMBUAT ELEMENT HTML
+        function createElement(tag, className, text) {
+            const element = document.createElement(tag);
 
-    card.append(type, title, company, location);
-
-    if (job.salary_min || job.salary_max) {
-        const salary = createElement(
-            "p",
-            "company",
-            formatSalary(job.salary_min, job.salary_max)
-        );
-        card.append(salary);
-    }
-
-    card.append(footer);
-
-    // Tombol melamar
-    if (job.application_url) {
-        try {
-            const url = new URL(job.application_url);
-
-            if (url.protocol === "https:" || url.protocol === "http:") {
-                const apply = createElement("a", "btn-cta", "Lamar Sekarang");
-                apply.href = url.href;
-                apply.target = "_blank";
-                apply.rel = "noopener noreferrer";
-                card.append(apply);
+            if (className) {
+                element.className = className;
             }
-        } catch (error) {
-            console.warn("Tautan lamaran tidak valid");
+
+            if (text !== undefined) {
+                element.textContent = text;
+            }
+
+            return element;
         }
-    }
-
-card.addEventListener("click", () => {
-        showJobDetail(job);
-    });
-
-    return card;
-}
-
-function formatSalary(min, max) {
-    const format = value =>
-        "Rp" + Number(value).toLocaleString("id-ID");
-
-    if (min && max) return format(min) + " - " + format(max);
-    if (min) return "Mulai " + format(min);
-    return "Maksimal " + format(max);
-}
 
 
-// MENAMPILKAN LOWONGAN
-function renderJobs() {
-    const word = keyword.value.toLowerCase().trim();
-    const location = locationFilter.value.toLowerCase();
+        // FORMAT GAJI
+        function formatSalary(min, max) {
+            const format = value =>
+                "Rp" + Number(value).toLocaleString("id-ID");
 
-    const filteredJobs = allJobs.filter(job => {
-        const matchWord =
-            job.title.toLowerCase().includes(word) ||
-            job.company.toLowerCase().includes(word);
+            if (min && max) return format(min) + " - " + format(max);
+            if (min) return "Mulai " + format(min);
+            if (max) return "Maksimal " + format(max);
 
-        const matchLocation =
-            !location || job.location.toLowerCase() === location;
-
-        const matchCategory =
-            !selectedCategory ||
-            job.category.toLowerCase() === selectedCategory.toLowerCase();
-
-        return matchWord && matchLocation && matchCategory;
-    });
-
-    jobList.replaceChildren();
-
-    filteredJobs.forEach(job => {
-        jobList.appendChild(createJobCard(job));
-    });
-
-    emptyMessage.hidden = filteredJobs.length !== 0;
-}
-
-// MENGAMBIL DATA DARI DATABASE
-async function loadJobs() {
-    jobList.textContent = "Memuat lowongan pekerjaan...";
-
-    const { data, error } = await supabaseClient
-        .from("jobs")
-        .select(`
-            id, title, company, location, category,
-            employment_type, salary_min, salary_max,
-            application_url, is_verified
-        `)
-        .eq("status", "published")
-        .order("published_at", { ascending: false, nullsFirst: false });
-
-    if (error) {
-        console.error("Database error:", error.message);
-        jobList.textContent = "Gagal memuat lowongan. Silakan coba lagi.";
-        return;
-    }
+            return "Gaji tidak dicantumkan";
+        }
 
 
-    allJobs = data || [];
-    // UPDATE STATISTIK LOWONGAN
-    updateJobStatistics(allJobs);
-    
-    renderJobs();
+        // MEMBUAT KARTU LOWONGAN
+        function createJobCard(job) {
 
-    console.log("Jumlah lowongan ditemukan:", allJobs.length);
-}
+            const card = createElement("article", "job-card");
 
-// PENCARIAN
-form.addEventListener("submit", event => {
-    event.preventDefault();
-    renderJobs();
-});
+            const type = createElement(
+                "span",
+                "job-type",
+                job.employment_type || "Full Time"
+            );
 
-// FILTER KATEGORI
-document.querySelectorAll(".category-card").forEach(button => {
-    button.addEventListener("click", () => {
-        selectedCategory = button.dataset.category;
+            const title = createElement("h3", "", job.title || "Tanpa judul");
 
-        document.getElementById("lowongan").scrollIntoView({
-            behavior: "smooth"
+            const company = createElement(
+                "p",
+                "company",
+                job.company || "Perusahaan tidak dicantumkan"
+            );
+
+            const location = createElement(
+                "p",
+                "job-location",
+                "📍 " + (job.location || "Lokasi tidak dicantumkan")
+            );
+
+            const footer = createElement("div", "job-footer");
+
+            const category = createElement(
+                "span",
+                "",
+                job.category || "Lainnya"
+            );
+
+            const verification = createElement(
+                "span",
+                "",
+                job.is_verified ? "✓ Terverifikasi" : "Belum diverifikasi"
+            );
+
+            footer.append(category, verification);
+
+            card.append(type, title, company, location);
+
+            if (job.salary_min || job.salary_max) {
+                const salary = createElement(
+                    "p",
+                    "company",
+                    formatSalary(job.salary_min, job.salary_max)
+                );
+
+                card.append(salary);
+            }
+
+            card.append(footer);
+
+            // TOMBOL MELAMAR
+            if (job.application_url) {
+                try {
+                    const url = new URL(job.application_url);
+
+                    if (url.protocol === "https:" || url.protocol === "http:") {
+
+                        const apply = createElement(
+                            "a",
+                            "btn-cta",
+                            "Lamar Sekarang"
+                        );
+
+                        apply.href = url.href;
+                        apply.target = "_blank";
+                        apply.rel = "noopener noreferrer";
+
+                        // Jangan membuka popup detail ketika tombol lamaran diklik
+                        apply.addEventListener("click", event => {
+                            event.stopPropagation();
+                        });
+
+                        card.append(apply);
+                    }
+
+                } catch (error) {
+                    console.warn("Tautan lamaran tidak valid");
+                }
+            }
+
+            card.addEventListener("click", () => {
+                showJobDetail(job);
+            });
+
+            return card;
+        }
+
+
+        // MENAMPILKAN LOWONGAN
+        function renderJobs() {
+
+            const word = keyword.value.toLowerCase().trim();
+            const location = locationFilter.value.toLowerCase().trim();
+
+            const filteredJobs = allJobs.filter(job => {
+
+                const title = (job.title || "").toLowerCase();
+                const company = (job.company || "").toLowerCase();
+                const jobLocation = (job.location || "").toLowerCase();
+                const category = (job.category || "").toLowerCase();
+
+                const matchWord =
+                    !word ||
+                    title.includes(word) ||
+                    company.includes(word);
+
+                const matchLocation =
+                    !location ||
+                    jobLocation.includes(location);
+
+                const matchCategory =
+                    !selectedCategory ||
+                    category === selectedCategory.toLowerCase();
+
+                return matchWord && matchLocation && matchCategory;
+            });
+
+            jobList.replaceChildren();
+
+            filteredJobs.forEach(job => {
+                jobList.appendChild(createJobCard(job));
+            });
+
+            emptyMessage.hidden = filteredJobs.length !== 0;
+
+            console.log("Lowongan yang ditampilkan:", filteredJobs.length);
+        }
+
+
+        // UPDATE STATISTIK LOWONGAN
+        function updateJobStatistics(jobs) {
+
+            const totalAktif = jobs.length;
+
+            if (typeof animateCounter === "function") {
+
+                animateCounter(
+                    document.getElementById("totalJobsAktif"),
+                    totalAktif
+                );
+
+                animateCounter(
+                    document.getElementById("totalJobsSemua"),
+                    totalAktif
+                );
+
+            } else {
+
+                document.getElementById("totalJobsAktif").textContent = totalAktif;
+                document.getElementById("totalJobsSemua").textContent = totalAktif;
+
+            }
+
+            // JUMLAH LOWONGAN SETIAP KATEGORI
+            document.querySelectorAll(".category-card").forEach(button => {
+
+                const category = button.dataset.category.toLowerCase();
+
+                const total = jobs.filter(job =>
+                    (job.category || "").toLowerCase() === category
+                ).length;
+
+                const count = button.querySelector(".category-count");
+
+                if (count) {
+                    count.textContent = total + " Lowongan";
+                }
+
+            });
+        }
+
+
+        // MENGAMBIL DATA DARI SUPABASE
+        async function loadJobs() {
+
+            jobList.textContent = "Memuat lowongan pekerjaan...";
+
+            const { data, error } = await supabaseClient
+                .from("jobs")
+                .select(`
+                    id,
+                    title,
+                    company,
+                    location,
+                    category,
+                    employment_type,
+                    salary_min,
+                    salary_max,
+                    application_url,
+                    is_verified,
+                    description,
+                    requirements
+                `)
+                .eq("status", "published")
+                .order("published_at", {
+                    ascending: false,
+                    nullsFirst: false
+                });
+
+            if (error) {
+
+                console.error("Database error:", error.message);
+
+                jobList.textContent =
+                    "Gagal memuat lowongan. Silakan coba lagi.";
+
+                return;
+            }
+
+            allJobs = data || [];
+
+            updateJobStatistics(allJobs);
+
+            renderJobs();
+
+            console.log(
+                "Jumlah lowongan ditemukan:",
+                allJobs.length
+            );
+        }
+
+
+        // PENCARIAN
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            renderJobs();
         });
 
-        renderJobs();
-    });
-});
 
-// RESET
-document.getElementById("resetSearch").addEventListener("click", () => {
-    keyword.value = "";
-    locationFilter.value = "";
-    selectedCategory = "";
-    renderJobs();
-});
+        // FILTER KATEGORI
+        document.querySelectorAll(".category-card").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectedCategory = button.dataset.category;
+
+                document.getElementById("lowongan").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+                renderJobs();
+            });
+
+        });
 
 
+        // RESET PENCARIAN
+        document.getElementById("resetSearch").addEventListener("click", () => {
 
-function updateJobStatistics(jobs) {
+            keyword.value = "";
+            locationFilter.value = "";
+            selectedCategory = "";
 
-    // TOTAL LOWONGAN AKTIF
-    const totalAktif = jobs.length;
+            renderJobs();
+        });
 
-    // ANIMASI ANGKA
-    animateCounter(
-        document.getElementById("totalJobsAktif"),
-        totalAktif
-    );
 
-    // TOTAL PERNAH DIUNGGAH
-    // Untuk sementara masih memakai jumlah data published
-    animateCounter(
-        document.getElementById("totalJobsSemua"),
-        totalAktif
-    );
+        // POPUP SHOPEE AFFILIATE
+        function showJobDetail(job) {
 
-    // JUMLAH LOWONGAN SETIAP KATEGORI
-    document.querySelectorAll(".category-card").forEach(button => {
+            const overlay = document.createElement("div");
+            overlay.className = "affiliate-overlay";
 
-        const category = button.dataset.category;
+            const box = document.createElement("div");
+            box.className = "affiliate-popup";
 
-        const total = jobs.filter(job =>
-            (job.category || "").toLowerCase() === category.toLowerCase()
-        ).length;
+            const icon = document.createElement("div");
+            icon.className = "affiliate-icon";
+            icon.textContent = "🛍️";
 
-        const count = button.querySelector(".category-count");
+            const title = document.createElement("h2");
+            title.textContent = "Buka Detail Lowongan";
 
-        if (count) {
-            count.textContent = total + " Lowongan";
+            const message = document.createElement("p");
+            message.className = "affiliate-message";
+            message.textContent =
+                "Untuk mendukung pengembangan SoboLoker, kunjungi Shopee Affiliate kami.";
+
+            const label = document.createElement("small");
+            label.className = "affiliate-label";
+            label.textContent = "Tautan Afiliasi";
+
+            const affiliateButton = document.createElement("button");
+            affiliateButton.className = "affiliate-button";
+            affiliateButton.textContent = "🛒 Kunjungi Shopee Affiliate";
+
+            affiliateButton.onclick = () => {
+
+                window.open(
+                    "https://s.shopee.co.id/5fr5YeXqLf",
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+
+                overlay.remove();
+
+                showActualJobDetail(job);
+            };
+
+            const close = document.createElement("button");
+            close.className = "affiliate-close";
+            close.textContent = "Tutup";
+
+            close.onclick = () => overlay.remove();
+
+            box.append(
+                icon,
+                title,
+                message,
+                label,
+                affiliateButton,
+                close
+            );
+
+            overlay.append(box);
+            document.body.append(overlay);
+
+            // Tutup popup jika area luar diklik
+            overlay.addEventListener("click", event => {
+                if (event.target === overlay) {
+                    overlay.remove();
+                }
+            });
         }
 
-    });
-}
+
+        // DETAIL PEKERJAAN ASLI
+        function showActualJobDetail(job) {
+
+            const overlay = document.createElement("div");
+            overlay.className = "job-detail-overlay";
+
+            const box = document.createElement("div");
+            box.className = "job-detail-box";
+
+            const close = document.createElement("button");
+            close.className = "detail-close";
+            close.textContent = "Tutup";
+
+            close.onclick = () => overlay.remove();
+
+            const title = document.createElement("h2");
+            title.textContent = job.title || "Detail Lowongan";
+
+            const company = document.createElement("p");
+            company.textContent =
+                "Perusahaan: " + (job.company || "-");
+
+            const location = document.createElement("p");
+            location.textContent =
+                "Lokasi: " + (job.location || "-");
+
+            const descriptionTitle = document.createElement("h3");
+            descriptionTitle.textContent = "Deskripsi Pekerjaan";
+
+            const description = document.createElement("p");
+            description.textContent =
+                job.description || "Belum tersedia.";
+
+            const requirementsTitle = document.createElement("h3");
+            requirementsTitle.textContent = "Persyaratan";
+
+            const requirements = document.createElement("p");
+            requirements.textContent =
+                job.requirements || "Belum tersedia.";
+
+            box.append(
+                title,
+                company,
+                location,
+                descriptionTitle,
+                description,
+                requirementsTitle,
+                requirements,
+                close
+            );
+
+            overlay.append(box);
+            document.body.append(overlay);
+
+            overlay.addEventListener("click", event => {
+                if (event.target === overlay) {
+                    overlay.remove();
+                }
+            });
+        }
 
 
-    
-// JALANKAN WEBSITE
-loadJobs();
+        // JALANKAN WEBSITE
+        loadJobs();
+
+    </script>
 
 
+    <!-- AUTO SLIDER SHOPEE -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-// FUNGSI MENAMPILKAN DETAIL LOWONGAN
+            const slider = document.getElementById("affiliate-slider");
 
-// FUNGSI MENAMPILKAN DETAIL LOWONGAN
+            if (!slider) return;
 
-// POPUP SHOPEE AFFILIATE
-function showJobDetail(job) {
+            const slides = slider.querySelectorAll(".affiliate-slide");
 
-    const overlay = document.createElement("div");
-    overlay.className = "job-detail-overlay affiliate-overlay";
+            let currentSlide = 0;
 
-    const box = document.createElement("div");
-    box.className = "job-detail-box affiliate-popup";
+            if (slides.length <= 1) return;
 
-    // IKON
-    const icon = document.createElement("div");
-    icon.className = "affiliate-icon";
-    icon.textContent = "🛍️";
+            setInterval(function () {
 
-    // JUDUL
-    const title = document.createElement("h2");
-    title.textContent = "Buka Detail Lowongan";
+                currentSlide = (currentSlide + 1) % slides.length;
 
-    // PESAN
-    const message = document.createElement("p");
-    message.className = "affiliate-message";
-    message.textContent =
-        "Untuk mendukung pengembangan SoboLoker, kunjungi Shopee Affiliate kami.";
+                slider.style.transform =
+                    `translateX(-${currentSlide * 100}%)`;
 
-    // LABEL
-    const label = document.createElement("small");
-    label.className = "affiliate-label";
-    label.textContent = "Tautan Afiliasi";
+            }, 4000);
 
-    // TOMBOL SHOPEE
-    const affiliateButton = document.createElement("button");
-    affiliateButton.className = "affiliate-button";
-    affiliateButton.textContent = "🛒 Kunjungi Shopee Affiliate";
-
-    affiliateButton.onclick = () => {
-        window.open(
-            "https://s.shopee.co.id/5fr5YeXqLf",
-            "_blank",
-            "noopener,noreferrer"
-        );
-
-        overlay.remove();
-        showActualJobDetail(job);
-    };
-
-    // TOMBOL TUTUP
-    const close = document.createElement("button");
-    close.className = "affiliate-close";
-    close.textContent = "Tutup";
-    close.onclick = () => overlay.remove();
-
-    box.append(
-        icon,
-        title,
-        message,
-        label,
-        affiliateButton,
-        close
-    );
-
-    overlay.append(box);
-    document.body.append(overlay);
-}
-
-
-        // Buka detail setelah pengunjung kembali dan mengeklik lagi
-        overlay.remove();
-
-        const continueButton = document.createElement("button");
-        continueButton.textContent = "Buka Detail Pekerjaan";
-        continueButton.onclick = () => {
-            overlay.remove();
-            showActualJobDetail(job);
-        };
-
-        box.replaceChildren(continueButton);
-    };
-
-    // TOMBOL TUTUP
-    const close = document.createElement("button");
-    close.textContent = "Tutup";
-    close.onclick = () => overlay.remove();
-
-    box.append(
-        title,
-        message,
-        affiliateButton,
-        close
-    );
-
-    overlay.append(box);
-    document.body.append(overlay);
-}
-
-
-// DETAIL PEKERJAAN ASLI
-function showActualJobDetail(job) {
-
-    const overlay = document.createElement("div");
-    overlay.className = "job-detail-overlay";
-
-    const box = document.createElement("div");
-    box.className = "job-detail-box";
-
-    const close = document.createElement("button");
-    close.textContent = "Tutup";
-    close.onclick = () => overlay.remove();
-
-    const title = document.createElement("h2");
-    title.textContent = job.title;
-
-    const company = document.createElement("p");
-    company.textContent = "Perusahaan: " + job.company;
-
-    const location = document.createElement("p");
-    location.textContent = "Lokasi: " + job.location;
-
-    const descriptionTitle = document.createElement("h3");
-    descriptionTitle.textContent = "Deskripsi Pekerjaan";
-
-    const description = document.createElement("p");
-    description.textContent = job.description || "Belum tersedia.";
-
-    const requirementsTitle = document.createElement("h3");
-    requirementsTitle.textContent = "Persyaratan";
-
-    const requirements = document.createElement("p");
-    requirements.textContent = job.requirements || "Belum tersedia.";
-
-    box.append(
-        close,
-        title,
-        company,
-        location,
-        descriptionTitle,
-        description,
-        requirementsTitle,
-        requirements
-    );
-
-    overlay.append(box);
-    document.body.append(overlay);
-}
-
-
-</script>
-
-<a
-  href="https://wa.me/6281515840886?text=Halo%20Admin%20SoboLoker%2C%20saya%20ingin%20bertanya."
-  class="whatsapp-float"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Hubungi SoboLoker melalui WhatsApp"
->
-  <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor">
-    <path d="M16 3C8.83 3 3 8.83 3 16c0 2.3.6 4.55 1.74 6.53L3 29l6.64-1.7A12.9 12.9 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-2 0-3.96-.54-5.66-1.57l-.4-.24-3.94 1.01 1.05-3.84-.26-.42A10.65 10.65 0 1 1 16 26.7zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.57-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.67s1.15 3.09 1.31 3.3c.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37z"/>
-  </svg>
-</a>
-
-<style>
-.whatsapp-float {
-  position: fixed;
-  width: 58px;
-  height: 58px;
-  right: 22px;
-  bottom: 22px;
-  background: #25D366;
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,.25);
-  z-index: 9999;
-  text-decoration: none;
-  transition: transform .2s;
-}
-
-.whatsapp-float:hover {
-  transform: scale(1.1);
-}
-
-@media (max-width: 600px) {
-  .whatsapp-float {
-    width: 54px;
-    height: 54px;
-    right: 16px;
-    bottom: 18px;
-  }
-}
-</style>
-</body>
-</html>
-
-
-<script>
-// SOBLOKER AFFILIATE AUTO SLIDER
-document.addEventListener("DOMContentLoaded", function () {
-    const slider = document.getElementById("affiliate-slider");
-
-    if (!slider) return;
-
-    const slides = slider.querySelectorAll(".affiliate-slide");
-    let currentSlide = 0;
-
-    if (slides.length <= 1) return;
-
-    setInterval(function () {
-        currentSlide = (currentSlide + 1) % slides.length;
-
-        slider.style.transform =
-            `translateX(-${currentSlide * 100}%)`;
-
-    }, 4000);
-});
-</script>
-<script src="statistik.js"></script>
-</body>
-                
-</body>
-</html>
-
-
-    
+        });
+    </script>
 
 </body>
 </html>
