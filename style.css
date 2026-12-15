@@ -1127,3 +1127,30 @@ footer p {
 }
 
 
+/* INSTAGRAM OWNER */
+
+.owner-instagram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 0 0 8px;
+    transition: 0.3s ease;
+}
+
+.owner-instagram i {
+    font-size: 23px;
+    color: #e879b9;
+}
+
+.owner-instagram:hover {
+    color: #f5c542;
+    transform: translateY(-2px);
+}
+
+
+
