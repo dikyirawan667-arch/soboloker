@@ -824,3 +824,32 @@ nav a:hover { color: var(--blue); }
 }
 
 
+/* TITIK NAVIGASI SLIDER SOBOLOKER */
+
+.why-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 18px 0 5px;
+}
+
+.why-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #b7cddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.why-dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: #1976bd;
+}
+
+
+
