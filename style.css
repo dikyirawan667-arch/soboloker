@@ -129,7 +129,7 @@ nav a:hover { color: var(--blue); }
     .hero {
         padding: 65px 15px 75px;
         background-size: cover;
-        background-position: 25% center;
+        background-position: 35% center;
     }
 
     .hero h1 {
