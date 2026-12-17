@@ -1156,56 +1156,118 @@ footer p {
 }
 
 
-/* DUKUNGAN INFORMASI KETENAGAKERJAAN */
-.employment-support {
-    background: #f1f5f9;
-    padding: 35px 20px;
-    border-top: 1px solid #e2e8f0;
-}
 
-.employment-support h3 {
-    text-align: center;
-    color: #17365d;
-    margin-bottom: 22px;
-    font-size: 20px;
-}
+/* ==============================
+   SOB OLOKER - INFORMASI KETENAGAKERJAAN
+============================== */
 
-.support-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.support-item {
+.soboloker-info {
+    width: 100%;
     background: #ffffff;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
+    border-top: 1px solid #e5e7eb;
+    color: #26374a;
+    padding: 35px 0 0;
 }
 
-.support-item h4 {
+.soboloker-info-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.soboloker-info-header {
+    margin-bottom: 28px;
+}
+
+.soboloker-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.soboloker-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.soboloker-brand h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
     color: #17365d;
-    margin-bottom: 10px;
-    font-size: 16px;
 }
 
-.support-item p {
+.soboloker-info-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 30px;
+}
+
+.soboloker-info-column h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #26374a;
+    margin-bottom: 12px;
+}
+
+.soboloker-info-column p {
+    font-size: 13px;
+    line-height: 1.8;
     color: #526174;
-    font-size: 14px;
-    line-height: 1.7;
+    margin-bottom: 10px;
 }
 
-.support-note {
+.soboloker-info-source {
+    font-size: 12px !important;
+    color: #2875b9 !important;
+}
+
+.soboloker-info-right {
+    text-align: right;
+}
+
+.soboloker-info-bottom {
+    border-top: 1px solid #e5e7eb;
+    padding: 17px 0;
     text-align: center;
-    font-size: 12px;
-    color: #64748b;
-    margin-top: 22px;
 }
 
+.soboloker-info-bottom p {
+    font-size: 11px;
+    color: #8491a0;
+}
+
+/* RESPONSIVE HP */
 @media (max-width: 600px) {
-    .support-grid {
-        grid-template-columns: 1fr;
+
+    .soboloker-info {
+        padding-top: 25px;
     }
+
+    .soboloker-info-container {
+        padding: 0 18px;
+    }
+
+    .soboloker-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .soboloker-brand h2 {
+        font-size: 20px;
+    }
+
+    .soboloker-info-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .soboloker-info-right {
+        text-align: left;
+    }
+
 }
 
 
