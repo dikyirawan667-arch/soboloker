@@ -673,3 +673,154 @@ nav a:hover { color: var(--blue); }
     }
 }
 
+
+/* =========================
+   KENAPA MEMILIH SOBOLOKER
+========================= */
+
+.why-section {
+    padding: 65px 0;
+    background: #f3f8fc;
+}
+
+.why-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.why-heading span {
+    color: #1976bd;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.why-heading h2 {
+    color: #153d5c;
+    font-size: clamp(23px, 3vw, 32px);
+    margin: 10px 0;
+}
+
+.why-heading p {
+    color: #64798b;
+    font-size: 14px;
+}
+
+.why-banner-wrapper {
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(16, 60, 95, 0.12);
+}
+
+.why-slider {
+    display: flex;
+    width: 100%;
+    transition: transform 0.7s ease-in-out;
+}
+
+.why-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 230px;
+    padding: 40px 55px;
+
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    color: #fff;
+    background: linear-gradient(
+        120deg,
+        #102c47,
+        #17618f,
+        #2176a7
+    );
+}
+
+.why-icon {
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 22px;
+
+    font-size: 48px;
+}
+
+.why-label {
+    color: #9dcdf2;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.why-slide h3 {
+    margin: 10px 0;
+    font-size: 26px;
+    color: #fff;
+}
+
+.why-slide p {
+    max-width: 600px;
+    color: #d6e9f8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.why-footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #64839a;
+    font-weight: 600;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .why-section {
+        padding: 45px 15px;
+    }
+
+    .why-heading {
+        margin-bottom: 22px;
+    }
+
+    .why-heading p {
+        font-size: 13px;
+    }
+
+    .why-slide {
+        min-height: 245px;
+        padding: 30px 22px;
+        gap: 16px;
+    }
+
+    .why-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 30px;
+        border-radius: 15px;
+    }
+
+    .why-slide h3 {
+        font-size: 19px;
+    }
+
+    .why-slide p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .why-label {
+        font-size: 9px;
+    }
+}
+
+
