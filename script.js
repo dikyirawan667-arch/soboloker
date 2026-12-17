@@ -1,5 +1,5 @@
 
-/* AUTO SLIDE SOBOLOKER + DOTS */
+/* SOBOLOKER HIGHLIGHT SLIDER */
 
 (function () {
 
@@ -8,68 +8,67 @@
         const slider = document.getElementById("why-slider");
         const dotsContainer = document.getElementById("why-dots");
 
-        if (!slider || !dotsContainer) return;
+        if (!slider || !dotsContainer) {
+            console.error("Slider SoboLoker tidak ditemukan!");
+            return;
+        }
 
         const slides = slider.querySelectorAll(".why-slide");
 
-        if (slides.length <= 1) return;
+        if (slides.length === 0) return;
 
-        let currentSlide = 0;
-        let autoSlide;
+        let current = 0;
+        let timer = null;
 
-        // Membuat titik navigasi
         dotsContainer.innerHTML = "";
+
+        const dots = [];
 
         slides.forEach((slide, index) => {
 
             const dot = document.createElement("button");
 
-            dot.className = "why-dot";
             dot.type = "button";
+            dot.className = "why-dot";
             dot.setAttribute("aria-label", "Slide " + (index + 1));
 
             dot.addEventListener("click", function () {
                 showSlide(index);
-                startAutoSlide();
+                startAuto();
             });
 
             dotsContainer.appendChild(dot);
+            dots.push(dot);
 
         });
 
-        const dots = dotsContainer.querySelectorAll(".why-dot");
-
-        // Menampilkan slide
         function showSlide(index) {
 
-            currentSlide = index;
+            current = index;
 
             slider.style.transform =
-                `translateX(-${currentSlide * 100}%)`;
+                "translateX(-" + (current * 100) + "%)";
 
             dots.forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentSlide);
+                dot.classList.toggle("active", i === current);
             });
 
         }
 
-        // Otomatis bergeser setiap 4 detik
-        function startAutoSlide() {
+        function startAuto() {
 
-            clearInterval(autoSlide);
+            clearInterval(timer);
 
-            autoSlide = setInterval(function () {
-
-                let nextSlide = (currentSlide + 1) % slides.length;
-
-                showSlide(nextSlide);
-
-            }, 4000);
+            if (slides.length > 1) {
+                timer = setInterval(function () {
+                    showSlide((current + 1) % slides.length);
+                }, 4000);
+            }
 
         }
 
         showSlide(0);
-        startAutoSlide();
+        startAuto();
 
     }
 
