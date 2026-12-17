@@ -123,18 +123,20 @@ nav a:hover { color: var(--blue); }
     font-size: 13px;
 }
 
+
 /* HERO MOBILE */
 @media (max-width: 768px) {
     .hero {
         padding: 65px 15px 75px;
-        background-position: center;
         background-size: cover;
+        background-position: 18% center;
     }
 
     .hero h1 {
         font-size: 34px;
     }
 }
+
 
 
 /* SEARCH */
