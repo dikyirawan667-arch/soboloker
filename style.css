@@ -852,23 +852,34 @@ nav a:hover { color: var(--blue); }
 }
 
 
-/* HIGHLIGHT SOBOLOKER DENGAN GAMBAR */
+
+/* SOBOLOKER HIGHLIGHT SLIDER */
+
+.why-banner-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(16,60,95,.12);
+}
+
+.why-slider {
+    display: flex;
+    width: 100%;
+    transition: transform .7s ease-in-out;
+    will-change: transform;
+}
 
 .why-slide {
     flex: 0 0 100%;
-    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
     min-height: 270px;
     padding: 30px;
     display: flex;
     align-items: center;
-    gap: 35px;
+    gap: 30px;
     color: white;
-    background: linear-gradient(
-        120deg,
-        #102c47,
-        #17618f,
-        #2176a7
-    );
+    background: linear-gradient(120deg,#102c47,#17618f,#2176a7);
 }
 
 .why-image {
@@ -877,7 +888,6 @@ nav a:hover { color: var(--blue); }
     flex-shrink: 0;
     overflow: hidden;
     border-radius: 15px;
-    border: 3px solid rgba(255,255,255,0.2);
 }
 
 .why-image img {
@@ -893,14 +903,14 @@ nav a:hover { color: var(--blue); }
 
 .why-info h3 {
     font-size: 25px;
-    color: white;
     margin: 12px 0;
+    color: white;
 }
 
 .why-info p {
+    color: #d6e9f8;
     font-size: 14px;
     line-height: 1.8;
-    color: #d6e9f8;
 }
 
 .why-info small {
@@ -910,20 +920,36 @@ nav a:hover { color: var(--blue); }
     font-size: 11px;
 }
 
-.why-disclaimer {
-    text-align: center;
-    font-size: 11px;
-    color: #8295a5;
-    margin-top: 15px;
+.why-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 18px 0 5px;
 }
 
-@media (max-width: 768px) {
+.why-dot {
+    width: 9px;
+    height: 9px;
+    border: none;
+    padding: 0;
+    border-radius: 20px;
+    background: #b7cddd;
+    cursor: pointer;
+    transition: all .3s ease;
+}
 
+.why-dot.active {
+    width: 25px;
+    background: #1976bd;
+}
+
+@media(max-width:768px) {
     .why-slide {
-        padding: 20px;
         flex-direction: column;
-        gap: 17px;
         align-items: stretch;
+        padding: 20px;
+        gap: 16px;
     }
 
     .why-image {
@@ -939,5 +965,3 @@ nav a:hover { color: var(--blue); }
         font-size: 13px;
     }
 }
-
-
