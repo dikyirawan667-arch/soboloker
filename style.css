@@ -1099,7 +1099,7 @@ footer.soboloker-footer::before {
 
 /* Perbesar logo */
 .soboloker-footer .footer-brand img {
-    width: 145px !important;
+    width: 200px !important;
     height: auto !important;
     object-fit: contain;
     margin-bottom: 12px;
