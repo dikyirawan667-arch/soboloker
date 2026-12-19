@@ -965,3 +965,176 @@ nav a:hover { color: var(--blue); }
         font-size: 13px;
     }
 }
+
+```css
+/* ============================
+   FOOTER PREMIUM SOBOLOKER
+============================ */
+
+.soboloker-footer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #071b35, #0b315d, #104b83);
+    color: #ffffff;
+    padding: 65px 20px 25px;
+    margin-top: 60px;
+}
+
+.soboloker-footer::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(65, 165, 255, 0.10);
+    border-radius: 50%;
+    top: -180px;
+    right: -100px;
+    filter: blur(5px);
+}
+
+.footer-container {
+    position: relative;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 45px;
+}
+
+.footer-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.footer-brand h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.footer-brand h2 span {
+    color: #55b8ff;
+}
+
+.footer-brand p {
+    color: #c1d4e9;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 340px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-links a,
+.footer-contact a {
+    display: block;
+    color: #c1d4e9;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 13px;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #55b8ff;
+    transform: translateX(5px);
+}
+
+.footer-contact a span {
+    color: #55b8ff;
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.footer-line {
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin-bottom: 22px;
+}
+
+.footer-bottom p {
+    color: #c1d4e9;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.footer-bottom strong {
+    color: #ffffff;
+}
+
+.footer-bottom span {
+    color: #62baff;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+    .soboloker-footer {
+        padding: 45px 22px 22px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-brand h2 {
+        font-size: 24px;
+    }
+
+    .footer-links h3,
+    .footer-contact h3 {
+        font-size: 15px;
+    }
+
+    .footer-links a,
+    .footer-contact a {
+        font-size: 13px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .footer-bottom span {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}
+```
