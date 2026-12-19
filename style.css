@@ -1081,3 +1081,76 @@ footer.soboloker-footer {
         grid-column: auto;
     }
 }
+
+
+/* ===== FINAL POLISH FOOTER SOBOLOKER ===== */
+
+/* Hilangkan celah putih di atas footer */
+footer.soboloker-footer {
+    margin-top: 0 !important;
+    padding-top: 55px !important;
+    border-top: none !important;
+}
+
+/* Pastikan tidak ada garis putih dari elemen sebelumnya */
+footer.soboloker-footer::before {
+    pointer-events: none;
+}
+
+/* Perbesar logo */
+.soboloker-footer .footer-brand img {
+    width: 145px !important;
+    height: auto !important;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+/* Rapikan deskripsi */
+.soboloker-footer .footer-brand p {
+    max-width: 390px !important;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+/* Perbaiki ukuran judul */
+.soboloker-footer .footer-links h3,
+.soboloker-footer .footer-contact h3 {
+    font-size: 16px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Ukuran tautan */
+.soboloker-footer .footer-links a,
+.soboloker-footer .footer-contact a {
+    font-size: 14px !important;
+    padding: 3px 0;
+}
+
+/* Bagian copyright */
+.soboloker-footer .footer-bottom {
+    padding-top: 5px;
+}
+
+.soboloker-footer .footer-bottom p {
+    font-size: 13px !important;
+    line-height: 1.8;
+}
+
+.soboloker-footer .footer-bottom span {
+    font-size: 13px !important;
+}
+
+/* Tampilan HP */
+@media (max-width: 768px) {
+    footer.soboloker-footer {
+        padding: 40px 22px 25px !important;
+    }
+
+    .soboloker-footer .footer-brand img {
+        width: 125px !important;
+    }
+
+    .soboloker-footer .footer-brand p {
+        font-size: 13px !important;
+    }
+}
