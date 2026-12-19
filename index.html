@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Soboloker adalah portal informasi lowongan kerja Wonosobo dan sekitarnya.">
-    <meta name="theme-color" content="#16815f">
+    <meta name="description" content="SoboLoker adalah portal informasi lowongan kerja Wonosobo dan sekitarnya.">
+    <meta name="theme-color" content="#1769aa">
 
-    <title>Soboloker - Lowongan Kerja Wonosobo</title>
+    <title>SoboLoker - Lowongan Kerja Wonosobo</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -215,6 +215,56 @@
                 bottom: 18px;
             }
         }
+
+        /* PENYERAGAMAN WARNA BIRU */
+        .affiliate-popup h2,
+        .job-detail-box h2 { color: #1769aa; }
+
+        .detail-close { background: #1769aa; }
+
+        /* SLIDER KENAPA SOBOLOKER */
+        .why-banner-wrapper { width: 100%; overflow: hidden; position: relative; }
+        .why-slider {
+            display: flex;
+            width: 100%;
+            transition: transform .55s ease;
+            will-change: transform;
+        }
+        .why-slide { flex: 0 0 100%; min-width: 100%; }
+        .why-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .why-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            margin: 18px auto 0;
+        }
+        .why-dot {
+            width: 9px;
+            height: 9px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #b8c9d9;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+        .why-dot.active { width: 24px; border-radius: 10px; background: #1769aa; }
+
+        /* SLIDER PROMO SHOPEE */
+        .affiliate-banner-wrapper { overflow: hidden; width: 100%; }
+        .affiliate-slider {
+            display: flex;
+            width: 100%;
+            transition: transform .55s ease;
+            will-change: transform;
+        }
+        .affiliate-slide { flex: 0 0 100%; min-width: 100%; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .why-slider, .affiliate-slider { transition: none; }
+        }
+
     </style>
 </head>
 
@@ -676,7 +726,7 @@
             </div>
 
             <div class="Soboloker-info-bottom">
-                <small>&copy; 2026 Soboloker merupakan platform informasi lowongan kerja independent.</small>
+                <small>&copy; 2026 Soboloker merupakan platform informasi lowongan kerja independen.</small>
             </div>
         </div>
     </section>
@@ -705,7 +755,7 @@
     <script src="statistik.js"></script>
 
 
-    <!-- JAVASCRIPT UTAMA SOB OLOKER -->
+    <!-- JAVASCRIPT UTAMA SOBOLOKER -->
     <script>
 
         const form = document.getElementById("searchForm");
@@ -1146,31 +1196,75 @@
     </script>
 
 
-    <!-- AUTO SLIDER SHOPEE -->
+    <!-- AUTO SLIDER: KENAPA SOBOLOKER DAN PROMO SHOPEE -->
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            function setupAutoSlider(sliderId, slideSelector, dotsId, interval) {
+                const slider = document.getElementById(sliderId);
+                if (!slider) return;
 
-            const slider = document.getElementById("affiliate-slider");
+                const slides = Array.from(slider.querySelectorAll(slideSelector));
+                if (slides.length === 0) return;
 
-            if (!slider) return;
+                let current = 0;
+                let timer = null;
+                const dotsContainer = dotsId ? document.getElementById(dotsId) : null;
 
-            const slides = slider.querySelectorAll(".affiliate-slide");
+                function showSlide(index) {
+                    current = (index + slides.length) % slides.length;
+                    slider.style.transform = `translateX(-${current * 100}%)`;
 
-            let currentSlide = 0;
+                    if (dotsContainer) {
+                        dotsContainer.querySelectorAll(".why-dot").forEach((dot, i) => {
+                            dot.classList.toggle("active", i === current);
+                            dot.setAttribute("aria-current", i === current ? "true" : "false");
+                        });
+                    }
+                }
 
-            if (slides.length <= 1) return;
+                if (dotsContainer) {
+                    dotsContainer.replaceChildren();
+                    slides.forEach((slide, index) => {
+                        const dot = document.createElement("button");
+                        dot.type = "button";
+                        dot.className = "why-dot" + (index === 0 ? " active" : "");
+                        dot.setAttribute("aria-label", `Tampilkan slide ${index + 1}`);
+                        dot.addEventListener("click", () => {
+                            showSlide(index);
+                            restart();
+                        });
+                        dotsContainer.appendChild(dot);
+                    });
+                }
 
-            setInterval(function () {
+                function start() {
+                    if (slides.length <= 1) return;
+                    timer = window.setInterval(() => showSlide(current + 1), interval);
+                }
 
-                currentSlide = (currentSlide + 1) % slides.length;
+                function stop() {
+                    if (timer) window.clearInterval(timer);
+                    timer = null;
+                }
 
-                slider.style.transform =
-                    `translateX(-${currentSlide * 100}%)`;
+                function restart() {
+                    stop();
+                    start();
+                }
 
-            }, 4000);
+                slider.addEventListener("mouseenter", stop);
+                slider.addEventListener("mouseleave", start);
+                slider.addEventListener("touchstart", stop, { passive: true });
+                slider.addEventListener("touchend", restart, { passive: true });
 
+                showSlide(0);
+                start();
+            }
+
+            setupAutoSlider("why-slider", ".why-slide", "why-dots", 4500);
+            setupAutoSlider("affiliate-slider", ".affiliate-slide", null, 4000);
         });
-    
-<script src="script.js"></script>
+    </script>
+
 </body>
 </html>
