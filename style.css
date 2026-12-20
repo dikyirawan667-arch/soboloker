@@ -1154,3 +1154,71 @@ footer.soboloker-footer::before {
         font-size: 13px !important;
     }
 }
+
+
+/* ===== KOTAK KRITIK DAN SARAN ===== */
+
+.footer-feedback {
+    margin-top: 25px;
+    max-width: 390px;
+}
+
+.footer-feedback h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.footer-feedback > p {
+    color: #c1d4e9 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 12px;
+}
+
+.footer-feedback textarea {
+    width: 100%;
+    min-height: 95px;
+    resize: vertical;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.footer-feedback textarea::placeholder {
+    color: #a9bfd5;
+}
+
+.footer-feedback textarea:focus {
+    border-color: #55b8ff;
+    background: rgba(255,255,255,0.12);
+}
+
+.footer-feedback button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #20c76a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.footer-feedback button:hover {
+    background: #16a957;
+    transform: translateY(-2px);
+}
+
+.footer-feedback button i {
+    margin-right: 6px;
+}
