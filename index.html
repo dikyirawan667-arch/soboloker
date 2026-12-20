@@ -1389,47 +1389,6 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
     window.open(link, "_blank");
 });
 </script>
-
- 
-<script>
-document.getElementById("testimonialForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const nama = document.getElementById("testimonialName").value.trim();
-    const profesi = document.getElementById("testimonialJob").value.trim();
-    const pesan = document.getElementById("testimonialMessage").value.trim();
-    const foto = document.getElementById("testimonialPhoto").files[0];
-
-    if (!nama || !profesi || !pesan) {
-        alert("Mohon lengkapi semua kolom terlebih dahulu.");
-        return;
-    }
-
-    if (foto && foto.size > 5 * 1024 * 1024) {
-        alert("Ukuran foto maksimal 5 MB.");
-        return;
-    }
-
-    const nomorWA = "6281515840886";
-
-    const teks =
-        "HALO Soboloker! SAYA INGIN MEMBERIKAN TESTIMONI\n\n" +
-        "Nama: " + nama + "\n" +
-        "Profesi/Status: " + profesi + "\n\n" +
-        "Testimoni:\n" + pesan + "\n\n" +
-        "Foto profil: " + (foto ? "Akan saya lampirkan melalui WhatsApp." : "Tidak ada") +
-        "\n\nSaya bersedia dihubungi terkait testimoni ini.";
-
-    const link = "https://wa.me/" + nomorWA +
-        "?text=" + encodeURIComponent(teks);
-
-    window.open(link, "_blank");
-
-    if (foto) {
-        alert("Silakan lampirkan foto yang sudah dipilih pada chat WhatsApp sebelum mengirim pesan.");
-    }
-});
-</script>
 <script src="script.js"></script>
 
 </body>
