@@ -1627,3 +1627,24 @@ footer.soboloker-footer::before {
         font-size: 12px;
     }
 }
+
+```css
+.testimonial-slider {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.testimonial-track {
+    display: flex !important;
+    width: 100%;
+    transition: transform 0.6s ease-in-out !important;
+    will-change: transform;
+}
+
+.testimonial-card {
+    flex: 0 0 100% !important;
+    min-width: 100%;
+    box-sizing: border-box;
+}
+```
