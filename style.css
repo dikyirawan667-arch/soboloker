@@ -1224,7 +1224,6 @@ footer.Soboloker-footer::before {
 }
 
 
-```css
 /* =================================
    TESTIMONI Soboloker
 ================================= */
@@ -1443,7 +1442,7 @@ footer.Soboloker-footer::before {
 
 
 
-```css
+
 /* ==========================
    TESTIMONI SLIDER Soboloker
 ========================== */
@@ -1628,7 +1627,6 @@ footer.Soboloker-footer::before {
     }
 }
 
-```css
 .testimonial-slider {
     position: relative;
     overflow: hidden;
@@ -1647,4 +1645,3 @@ footer.Soboloker-footer::before {
     min-width: 100%;
     box-sizing: border-box;
 }
-```
