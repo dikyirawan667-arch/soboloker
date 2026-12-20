@@ -2126,3 +2126,25 @@ footer.Soboloker-footer::before {
     line-height: 1.6;
 }
 
+.footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.8fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.footer-support {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-support h3 {
+    margin-bottom: 15px;
+}
+
+.footer-support img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
