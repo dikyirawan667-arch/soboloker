@@ -1949,3 +1949,138 @@ footer.Soboloker-footer::before {
     }
 }
 
+
+
+/* ===== HEADER KATEGORI SOBOLOKER ===== */
+
+.category-section {
+    width: 100%;
+    padding: 55px 0;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+/* BAGIAN KIRI */
+
+.category-heading {
+    flex: 1;
+    text-align: left;
+}
+
+.category-label {
+    display: inline-block;
+    color: #1769aa;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.category-heading h2 {
+    color: #172b4d;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.category-heading p {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* BAGIAN KANAN */
+
+.category-stats {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.category-stat-card {
+    width: 165px;
+    min-height: 125px;
+    padding: 18px 15px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(23, 105, 170, 0.06);
+    transition: all 0.3s ease;
+}
+
+.category-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 105, 170, 0.12);
+}
+
+.stat-icon {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.stat-number {
+    color: #1769aa;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.stat-title {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 768px) {
+
+    .category-section {
+        padding: 35px 0;
+    }
+
+    .category-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+    }
+
+    .category-heading {
+        text-align: left;
+    }
+
+    .category-heading h2 {
+        font-size: 25px;
+    }
+
+    .category-stats {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .category-stat-card {
+        width: 50%;
+        min-width: 0;
+        padding: 15px 8px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-title {
+        font-size: 11px;
+    }
+}
+
