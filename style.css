@@ -1,5 +1,5 @@
 /* =========================================
-   SOBOLOKER - MAIN STYLE
+   Soboloker - MAIN STYLE
    Clean rebuild: desktop, tablet, mobile
 ========================================= */
 
@@ -66,7 +66,7 @@ nav a:hover { color: var(--blue); }
 .btn-nav:hover, .search-box button:hover { background: var(--blue-dark); }
 
 
-/* HERO - SOBOLOKER */
+/* HERO - Soboloker */
 .hero {
     position: relative;
     padding: 90px 0 100px;
@@ -343,7 +343,7 @@ nav a:hover { color: var(--blue); }
 .owner-story p:last-child { margin-bottom: 0; }
 
 /* INFORMATION AREA - SEPARATE FROM DARK FOOTER */
-.soboloker-info {
+.Soboloker-info {
     width: 100%;
     margin: 0;
     padding: 30px 0 0;
@@ -351,28 +351,28 @@ nav a:hover { color: var(--blue); }
     background: #fff;
     color: #26374a;
 }
-.soboloker-info-container { width: 90%; max-width: 1200px; margin: 0 auto; }
-.soboloker-info-header { margin-bottom: 25px; }
-.soboloker-brand { display: inline-flex; align-items: center; gap: 12px; }
-.soboloker-brand img { display: block; width: 48px; height: 48px; object-fit: contain; }
-.soboloker-brand span { color: #17365d; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-.soboloker-info-content {
+.Soboloker-info-container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.Soboloker-info-header { margin-bottom: 25px; }
+.Soboloker-brand { display: inline-flex; align-items: center; gap: 12px; }
+.Soboloker-brand img { display: block; width: 48px; height: 48px; object-fit: contain; }
+.Soboloker-brand span { color: #17365d; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+.Soboloker-info-content {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 50px;
     padding-bottom: 26px;
 }
-.soboloker-info-column h3 { margin-bottom: 10px; color: #26374a; font-size: 15px; }
-.soboloker-info-column p { margin-bottom: 9px; color: #526174; font-size: 13px; line-height: 1.8; }
-.soboloker-info-column .soboloker-info-source { color: #2875b9; font-size: 12px; }
-.soboloker-info-right { text-align: right; }
-.soboloker-info-bottom {
+.Soboloker-info-column h3 { margin-bottom: 10px; color: #26374a; font-size: 15px; }
+.Soboloker-info-column p { margin-bottom: 9px; color: #526174; font-size: 13px; line-height: 1.8; }
+.Soboloker-info-column .Soboloker-info-source { color: #2875b9; font-size: 12px; }
+.Soboloker-info-right { text-align: right; }
+.Soboloker-info-bottom {
     padding: 16px 0;
     border-top: 1px solid #e5e7eb;
     text-align: center;
 }
-.soboloker-info-bottom p { margin-bottom: 4px; color: #64748b; font-size: 12px; }
-.soboloker-info-bottom small { color: #8491a0; font-size: 11px; }
+.Soboloker-info-bottom p { margin-bottom: 4px; color: #64748b; font-size: 12px; }
+.Soboloker-info-bottom small { color: #8491a0; font-size: 11px; }
 
 /* AFFILIATE BANNER */
 .affiliate-section { padding: 55px 0; background: var(--soft); }
@@ -594,12 +594,12 @@ nav a:hover { color: var(--blue); }
     .owner-photo-wrapper { width: 110px; height: 110px; }
     .owner-instagram { font-size: 19px; }
     .owner-story p { font-size: 13px; line-height: 1.85; }
-    .soboloker-info { padding-top: 24px; }
-    .soboloker-info-container { width: 92%; }
-    .soboloker-brand img { width: 40px; height: 40px; }
-    .soboloker-brand span { font-size: 19px; }
-    .soboloker-info-content { grid-template-columns: 1fr; gap: 20px; }
-    .soboloker-info-right { text-align: left; }
+    .Soboloker-info { padding-top: 24px; }
+    .Soboloker-info-container { width: 92%; }
+    .Soboloker-brand img { width: 40px; height: 40px; }
+    .Soboloker-brand span { font-size: 19px; }
+    .Soboloker-info-content { grid-template-columns: 1fr; gap: 20px; }
+    .Soboloker-info-right { text-align: left; }
     .affiliate-section { padding: 40px 0; }
     .affiliate-heading h2 { font-size: 23px; }
     .affiliate-heading p { font-size: 13px; }
@@ -675,7 +675,7 @@ nav a:hover { color: var(--blue); }
 
 
 /* =========================
-   KENAPA MEMILIH SOBOLOKER
+   KENAPA MEMILIH Soboloker
 ========================= */
 
 .why-section {
@@ -824,7 +824,7 @@ nav a:hover { color: var(--blue); }
 }
 
 
-/* TITIK NAVIGASI SLIDER SOBOLOKER */
+/* TITIK NAVIGASI SLIDER Soboloker */
 
 .why-dots {
     display: flex;
@@ -853,7 +853,7 @@ nav a:hover { color: var(--blue); }
 
 
 
-/* SOBOLOKER HIGHLIGHT SLIDER */
+/* Soboloker HIGHLIGHT SLIDER */
 
 .why-banner-wrapper {
     width: 100%;
@@ -966,9 +966,9 @@ nav a:hover { color: var(--blue); }
     }
 }
 
-/* ===== FIX FOOTER PREMIUM SOBOLOKER ===== */
+/* ===== FIX FOOTER PREMIUM Soboloker ===== */
 
-footer.soboloker-footer {
+footer.Soboloker-footer {
     background: #071b35 !important;
     background-image: linear-gradient(135deg, #071b35 0%, #0b315d 55%, #104b83 100%) !important;
     color: #ffffff !important;
@@ -980,125 +980,125 @@ footer.soboloker-footer {
     overflow: hidden;
 }
 
-.soboloker-footer .footer-container {
+.Soboloker-footer .footer-container {
     max-width: 1150px;
     margin: auto;
     position: relative;
 }
 
-.soboloker-footer .footer-main {
+.Soboloker-footer .footer-main {
     display: grid !important;
     grid-template-columns: 1.5fr 1fr 1fr !important;
     gap: 45px;
     padding-bottom: 40px;
 }
 
-.soboloker-footer .footer-brand img {
+.Soboloker-footer .footer-brand img {
     width: 65px !important;
     height: 65px !important;
     object-fit: contain;
     display: block;
 }
 
-.soboloker-footer h2,
-.soboloker-footer h3 {
+.Soboloker-footer h2,
+.Soboloker-footer h3 {
     color: #ffffff !important;
     opacity: 1 !important;
 }
 
-.soboloker-footer .footer-brand h2 {
+.Soboloker-footer .footer-brand h2 {
     font-size: 28px;
     font-weight: 800;
     margin: 10px 0;
 }
 
-.soboloker-footer .footer-brand h2 span {
+.Soboloker-footer .footer-brand h2 span {
     color: #55b8ff !important;
 }
 
-.soboloker-footer .footer-brand p,
-.soboloker-footer .footer-links a,
-.soboloker-footer .footer-contact a,
-.soboloker-footer .footer-bottom p {
+.Soboloker-footer .footer-brand p,
+.Soboloker-footer .footer-links a,
+.Soboloker-footer .footer-contact a,
+.Soboloker-footer .footer-bottom p {
     color: #d5e6f7 !important;
     opacity: 1 !important;
 }
 
-.soboloker-footer .footer-links a,
-.soboloker-footer .footer-contact a {
+.Soboloker-footer .footer-links a,
+.Soboloker-footer .footer-contact a {
     display: block;
     text-decoration: none;
     margin-bottom: 14px;
     transition: 0.3s;
 }
 
-.soboloker-footer a:hover {
+.Soboloker-footer a:hover {
     color: #55b8ff !important;
     transform: translateX(4px);
 }
 
-.soboloker-footer .footer-contact a span {
+.Soboloker-footer .footer-contact a span {
     color: #55b8ff !important;
 }
 
-.soboloker-footer .footer-line {
+.Soboloker-footer .footer-line {
     height: 1px;
     background: rgba(255,255,255,0.2) !important;
     margin-bottom: 22px;
 }
 
-.soboloker-footer .footer-bottom {
+.Soboloker-footer .footer-bottom {
     text-align: center;
 }
 
-.soboloker-footer .footer-bottom strong {
+.Soboloker-footer .footer-bottom strong {
     color: #ffffff !important;
 }
 
-.soboloker-footer .footer-bottom span {
+.Soboloker-footer .footer-bottom span {
     color: #65c0ff !important;
     display: inline-block;
     margin-top: 5px;
 }
 
 @media (max-width: 768px) {
-    .soboloker-footer .footer-main {
+    .Soboloker-footer .footer-main {
         grid-template-columns: 1fr 1fr !important;
         gap: 30px 20px;
     }
 
-    .soboloker-footer .footer-brand {
+    .Soboloker-footer .footer-brand {
         grid-column: 1 / -1;
     }
 }
 
 @media (max-width: 380px) {
-    .soboloker-footer .footer-main {
+    .Soboloker-footer .footer-main {
         grid-template-columns: 1fr !important;
     }
 
-    .soboloker-footer .footer-brand {
+    .Soboloker-footer .footer-brand {
         grid-column: auto;
     }
 }
 
 
-/* ===== FINAL POLISH FOOTER SOBOLOKER ===== */
+/* ===== FINAL POLISH FOOTER Soboloker ===== */
 
 /* Hilangkan celah putih di atas footer */
-footer.soboloker-footer {
+footer.Soboloker-footer {
     margin-top: 0 !important;
     padding-top: 55px !important;
     border-top: none !important;
 }
 
 /* Pastikan tidak ada garis putih dari elemen sebelumnya */
-footer.soboloker-footer::before {
+footer.Soboloker-footer::before {
     pointer-events: none;
 }
 
 /* Perbesar logo */
-.soboloker-footer .footer-brand img {
+.Soboloker-footer .footer-brand img {
     width: 200px !important;
     height: auto !important;
     object-fit: contain;
@@ -1106,51 +1106,51 @@ footer.soboloker-footer::before {
 }
 
 /* Rapikan deskripsi */
-.soboloker-footer .footer-brand p {
+.Soboloker-footer .footer-brand p {
     max-width: 390px !important;
     font-size: 14px !important;
     line-height: 1.8 !important;
 }
 
 /* Perbaiki ukuran judul */
-.soboloker-footer .footer-links h3,
-.soboloker-footer .footer-contact h3 {
+.Soboloker-footer .footer-links h3,
+.Soboloker-footer .footer-contact h3 {
     font-size: 16px !important;
     margin-bottom: 20px !important;
 }
 
 /* Ukuran tautan */
-.soboloker-footer .footer-links a,
-.soboloker-footer .footer-contact a {
+.Soboloker-footer .footer-links a,
+.Soboloker-footer .footer-contact a {
     font-size: 14px !important;
     padding: 3px 0;
 }
 
 /* Bagian copyright */
-.soboloker-footer .footer-bottom {
+.Soboloker-footer .footer-bottom {
     padding-top: 5px;
 }
 
-.soboloker-footer .footer-bottom p {
+.Soboloker-footer .footer-bottom p {
     font-size: 13px !important;
     line-height: 1.8;
 }
 
-.soboloker-footer .footer-bottom span {
+.Soboloker-footer .footer-bottom span {
     font-size: 13px !important;
 }
 
 /* Tampilan HP */
 @media (max-width: 768px) {
-    footer.soboloker-footer {
+    footer.Soboloker-footer {
         padding: 40px 22px 25px !important;
     }
 
-    .soboloker-footer .footer-brand img {
+    .Soboloker-footer .footer-brand img {
         width: 125px !important;
     }
 
-    .soboloker-footer .footer-brand p {
+    .Soboloker-footer .footer-brand p {
         font-size: 13px !important;
     }
 }
@@ -1226,7 +1226,7 @@ footer.soboloker-footer::before {
 
 ```css
 /* =================================
-   TESTIMONI SOBOLOKER
+   TESTIMONI Soboloker
 ================================= */
 
 .footer-testimonials {
@@ -1445,7 +1445,7 @@ footer.soboloker-footer::before {
 
 ```css
 /* ==========================
-   TESTIMONI SLIDER SOBOLOKER
+   TESTIMONI SLIDER Soboloker
 ========================== */
 
 .testimonial-section {
