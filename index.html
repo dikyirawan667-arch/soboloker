@@ -1311,5 +1311,29 @@
         });
     </script>
 
+    <script>
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const pesan = document.getElementById("feedbackMessage").value.trim();
+
+    if (!pesan) {
+        alert("Silakan tuliskan kritik atau saran terlebih dahulu.");
+        return;
+    }
+
+    const nomorWA = "6281515840886";
+
+    const teks = 
+        "Halo SoboLoker! Saya ingin memberikan kritik dan saran:\n\n" +
+        pesan +
+        "\n\nSemoga SoboLoker semakin berkembang!";
+
+    const link = "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(teks);
+
+    window.open(link, "_blank");
+});
+</script>
+
 </body>
 </html>
