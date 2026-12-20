@@ -80,31 +80,41 @@
 
 })();
 
-```javascript
-/* ==========================
-   TESTIMONI AUTO SLIDER
-========================== */
 
-(function () {
+/* =================================
+   SOBOLOKER TESTIMONI AUTO SLIDER
+================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
     const track = document.getElementById("testimonialTrack");
     const dotsContainer = document.getElementById("testimonialDots");
     const prev = document.getElementById("testimonialPrev");
     const next = document.getElementById("testimonialNext");
 
-    if (!track || !dotsContainer || !prev || !next) return;
+    if (!track || !dotsContainer || !prev || !next) {
+        console.error("Elemen slider testimoni tidak ditemukan!");
+        return;
+    }
 
     const cards = track.querySelectorAll(".testimonial-card");
-    let currentIndex = 0;
-    let autoSlide;
+    const total = cards.length;
 
-    cards.forEach((_, index) => {
+    if (total <= 1) return;
+
+    let index = 0;
+    let timer;
+
+    // Buat indikator
+    dotsContainer.innerHTML = "";
+
+    cards.forEach((card, i) => {
         const dot = document.createElement("button");
         dot.className = "testimonial-dot";
-        dot.setAttribute("aria-label", "Testimoni " + (index + 1));
 
-        dot.addEventListener("click", () => {
-            showSlide(index);
-            restartAutoSlide();
+        dot.addEventListener("click", function () {
+            goToSlide(i);
+            restartSlider();
         });
 
         dotsContainer.appendChild(dot);
@@ -112,55 +122,57 @@
 
     const dots = dotsContainer.querySelectorAll(".testimonial-dot");
 
-    function showSlide(index) {
-        currentIndex = (index + cards.length) % cards.length;
+    function goToSlide(i) {
+        index = (i + total) % total;
 
-        track.style.transform =
-            `translateX(-${currentIndex * 100}%)`;
+        track.style.transform = "translateX(-" + (index * 100) + "%)";
 
-        dots.forEach((dot, i) => {
-            dot.classList.toggle("active", i === currentIndex);
+        dots.forEach((dot, n) => {
+            dot.classList.toggle("active", n === index);
         });
     }
 
-    function startAutoSlide() {
-        autoSlide = setInterval(() => {
-            showSlide(currentIndex + 1);
-        }, 4000);
+    function startSlider() {
+        timer = setInterval(function () {
+            goToSlide(index + 1);
+        }, 3000);
     }
 
-    function restartAutoSlide() {
-        clearInterval(autoSlide);
-        startAutoSlide();
+    function restartSlider() {
+        clearInterval(timer);
+        startSlider();
     }
 
-    next.addEventListener("click", () => {
-        showSlide(currentIndex + 1);
-        restartAutoSlide();
+    next.addEventListener("click", function () {
+        goToSlide(index + 1);
+        restartSlider();
     });
 
-    prev.addEventListener("click", () => {
-        showSlide(currentIndex - 1);
-        restartAutoSlide();
+    prev.addEventListener("click", function () {
+        goToSlide(index - 1);
+        restartSlider();
     });
 
-    // Geser dengan jari di HP
-    let touchStartX = 0;
+    // Geser dengan jari
+    let startX = 0;
 
-    track.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
+    track.addEventListener("touchstart", function (e) {
+        startX = e.touches[0].clientX;
     }, { passive: true });
 
-    track.addEventListener("touchend", (e) => {
-        const touchEndX = e.changedTouches[0].screenX;
-        const difference = touchStartX - touchEndX;
+    track.addEventListener("touchend", function (e) {
+        const endX = e.changedTouches[0].clientX;
+        const distance = startX - endX;
 
-        if (Math.abs(difference) > 50) {
-            showSlide(currentIndex + (difference > 0 ? 1 : -1));
-            restartAutoSlide();
+        if (Math.abs(distance) > 50) {
+            goToSlide(index + (distance > 0 ? 1 : -1));
+            restartSlider();
         }
     }, { passive: true });
 
-    showSlide(0);
-    startAutoSlide();
-})();
+    // Jalankan slider
+    goToSlide(0);
+    startSlider();
+
+    console.log("SoboLoker testimonial slider aktif!");
+});
