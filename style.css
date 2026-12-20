@@ -2144,5 +2144,27 @@ footer.Soboloker-footer::before {
 }
 
 
+/* LOGO DIDUKUNG OLEH */
+.footer-support {
+    text-align: center;
+}
+
+.support-logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.support-logo img {
+    width: 90px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
 
 
