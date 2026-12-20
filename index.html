@@ -1203,23 +1203,20 @@ function updateJobStatistics(jobs) {
 
             const icon = document.createElement("div");
             icon.className = "affiliate-icon";
-            icon.textContent = "🛍️";
+            icon.textContent = "🔒";
 
             const title = document.createElement("h2");
-            title.textContent = "Buka Detail Lowongan";
+            title.textContent = "Detail Lowongan Terkunci";
 
             const message = document.createElement("p");
             message.className = "affiliate-message";
             message.textContent =
-                "Untuk mendukung pengembangan Soboloker, kunjungi Shopee Affiliate kami.";
+                "Klik tombol dibawah untuk membuka kunci.";
 
-            const label = document.createElement("small");
-            label.className = "affiliate-label";
-            label.textContent = "Tautan Afiliasi";
 
             const affiliateButton = document.createElement("button");
             affiliateButton.className = "affiliate-button";
-            affiliateButton.textContent = "🛒 Kunjungi Shopee Affiliate";
+            affiliateButton.textContent = "🗝️ Buka Kunci";
 
             affiliateButton.onclick = () => {
 
