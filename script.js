@@ -199,3 +199,6 @@
     }
 
 })();
+
+document.getElementById("totalJobsAktif").textContent = jobs.length;
+document.getElementById("totalJobsUploaded").textContent = jobs.length;
