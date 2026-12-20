@@ -2084,3 +2084,45 @@ footer.Soboloker-footer::before {
     }
 }
 
+
+
+/* DIDUKUNG OLEH */
+.footer-support {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-support h3 {
+    color: #173f60;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.support-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.support-logo img {
+    width: 110px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.support-logo span {
+    color: #263445;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.footer-support p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
