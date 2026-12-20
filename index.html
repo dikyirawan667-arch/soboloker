@@ -1213,6 +1213,11 @@ function updateJobStatistics(jobs) {
             message.textContent =
                 "Klik tombol dibawah untuk membuka kunci.";
 
+            const label = document.createElement("small");
+            label.className = "affiliate-label";
+            label.textContent = "Tautan Afiliasi";
+
+
 
             const affiliateButton = document.createElement("button");
             affiliateButton.className = "affiliate-button";
