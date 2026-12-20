@@ -1222,3 +1222,221 @@ footer.soboloker-footer::before {
 .footer-feedback button i {
     margin-right: 6px;
 }
+
+
+```css
+/* =================================
+   TESTIMONI SOBOLOKER
+================================= */
+
+.footer-testimonials {
+    background: #ffffff;
+    padding: 45px 30px;
+    margin-bottom: 45px;
+    border-radius: 18px;
+    border: 1px solid #e8eef5;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.testimonial-heading {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.testimonial-label {
+    color: #1689df;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.testimonial-heading h2 {
+    color: #173b60 !important;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.testimonial-heading p {
+    color: #64748b !important;
+    font-size: 14px;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.testimonial-card {
+    background: #f8fbff;
+    border: 1px solid #e3edf7;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.testimonial-stars {
+    color: #f5ad27;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.testimonial-card > p {
+    color: #475569 !important;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.testimonial-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #e5edf5;
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.testimonial-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #1769aa;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.testimonial-user h4 {
+    color: #173b60;
+    font-size: 12px;
+}
+
+.testimonial-user span {
+    color: #8292a5;
+    font-size: 10px;
+}
+
+.testimonial-user .testimonial-source {
+    margin-left: auto;
+    color: #1689df;
+    font-weight: bold;
+}
+
+/* FORM TESTIMONI */
+
+.testimonial-form-box {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #f8fbff;
+    border: 1px solid #e3edf7;
+    border-radius: 15px;
+}
+
+.testimonial-form-box h3 {
+    color: #173b60 !important;
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.testimonial-form-box > p {
+    color: #64748b !important;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.testimonial-form-box input[type="text"],
+.testimonial-form-box textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #173b60;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.testimonial-form-box textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.testimonial-form-box input:focus,
+.testimonial-form-box textarea:focus {
+    border-color: #1689df;
+}
+
+.testimonial-upload-label {
+    display: block;
+    color: #1769aa;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 0 10px;
+    cursor: pointer;
+}
+
+.testimonial-form-box input[type="file"] {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #64748b;
+}
+
+.testimonial-note {
+    display: block;
+    color: #8292a5;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.testimonial-submit {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    background: #20c76a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.testimonial-submit:hover {
+    background: #16a957;
+    transform: translateY(-2px);
+}
+
+.testimonial-privacy {
+    display: block;
+    text-align: center;
+    color: #8292a5;
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+@media(max-width:768px) {
+    .footer-testimonials {
+        padding: 30px 17px;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-form-box {
+        padding: 18px;
+    }
+
+    .testimonial-heading h2 {
+        font-size: 24px;
+    }
+}
