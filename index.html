@@ -686,15 +686,114 @@
 <!-- LOGO FOOTER -->
 <a href="#beranda" class="logo footer-bottom-logo">
     <img src="images/logo footer.png" alt="Soboloker">
-</a>
-
-                        
+</a>        
                     </div>
                 </div>
             </div>
         </div>
     </footer>
     </section>
+
+
+```html
+<!-- APA KATA MEREKA -->
+<section class="footer-testimonials">
+
+    <div class="testimonial-heading">
+        <span class="testimonial-label">SUARA PENGGUNA</span>
+        <h2>Apa Kata Mereka?</h2>
+        <p>
+            Pengalaman dan masukan pengguna menjadi semangat
+            kami untuk terus mengembangkan SoboLoker.
+        </p>
+    </div>
+
+    <!-- CONTOH KARTU TESTIMONI -->
+    <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>
+                "SoboLoker sangat membantu mendapatkan informasi
+                lowongan kerja di wilayah Wonosobo."
+            </p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">P</div>
+                <div>
+                    <h4>Pengguna SoboLoker</h4>
+                    <span>Pencari Kerja</span>
+                </div>
+                <span class="testimonial-source">WhatsApp</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FORM KIRIM TESTIMONI -->
+    <div class="testimonial-form-box">
+
+        <h3>Bagikan Pengalamanmu!</h3>
+        <p>
+            Pernah menggunakan SoboLoker?
+            Ceritakan pengalamanmu dan bantu kami menjadi lebih baik.
+        </p>
+
+        <form id="testimonialForm">
+
+            <input
+                type="text"
+                id="testimonialName"
+                placeholder="Nama lengkap"
+                maxlength="60"
+                required
+            >
+
+            <input
+                type="text"
+                id="testimonialJob"
+                placeholder="Profesi / Status (contoh: Pencari Kerja)"
+                maxlength="60"
+                required
+            >
+
+            <textarea
+                id="testimonialMessage"
+                placeholder="Tuliskan pengalaman atau kesan kamu..."
+                maxlength="600"
+                required
+            ></textarea>
+
+            <label class="testimonial-upload-label" for="testimonialPhoto">
+                <i class="fas fa-camera"></i>
+                Tambahkan Foto Profil (Opsional)
+            </label>
+
+            <input
+                type="file"
+                id="testimonialPhoto"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <small class="testimonial-note">
+                Foto akan dilampirkan sendiri saat WhatsApp terbuka.
+            </small>
+
+            <button type="submit" class="testimonial-submit">
+                <i class="fab fa-whatsapp"></i>
+                Kirim Testimoni
+            </button>
+
+        </form>
+
+        <small class="testimonial-privacy">
+            Testimoni akan diperiksa terlebih dahulu sebelum
+            ditampilkan di website.
+        </small>
+
+    </div>
+
+</section>
+```
 
 
     
@@ -707,7 +806,6 @@
         <div class="footer-main">
             <div class="footer-brand">
                 <img src="images/logo footer.png" alt="Logo SoboLoker">
-                <h2>Sobo<span>Loker</span></h2>
                 <p>
                     Temukan peluang kerja terbaik di Wonosobo.
                     Bersama SoboLoker, wujudkan masa depan karier
@@ -1333,6 +1431,48 @@ document.getElementById("feedbackForm").addEventListener("submit", function(e) {
     window.open(link, "_blank");
 });
 </script>
+
+    ```html
+<script>
+document.getElementById("testimonialForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("testimonialName").value.trim();
+    const profesi = document.getElementById("testimonialJob").value.trim();
+    const pesan = document.getElementById("testimonialMessage").value.trim();
+    const foto = document.getElementById("testimonialPhoto").files[0];
+
+    if (!nama || !profesi || !pesan) {
+        alert("Mohon lengkapi semua kolom terlebih dahulu.");
+        return;
+    }
+
+    if (foto && foto.size > 5 * 1024 * 1024) {
+        alert("Ukuran foto maksimal 5 MB.");
+        return;
+    }
+
+    const nomorWA = "6281515840886";
+
+    const teks =
+        "HALO SOBOLOKER! SAYA INGIN MEMBERIKAN TESTIMONI\n\n" +
+        "Nama: " + nama + "\n" +
+        "Profesi/Status: " + profesi + "\n\n" +
+        "Testimoni:\n" + pesan + "\n\n" +
+        "Foto profil: " + (foto ? "Akan saya lampirkan melalui WhatsApp." : "Tidak ada") +
+        "\n\nSaya bersedia dihubungi terkait testimoni ini.";
+
+    const link = "https://wa.me/" + nomorWA +
+        "?text=" + encodeURIComponent(teks);
+
+    window.open(link, "_blank");
+
+    if (foto) {
+        alert("Silakan lampirkan foto yang sudah dipilih pada chat WhatsApp sebelum mengirim pesan.");
+    }
+});
+</script>
+```
 
 </body>
 </html>
