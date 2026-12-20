@@ -2143,22 +2143,6 @@ footer.Soboloker-footer::before {
     margin-bottom: 15px;
 }
 
-.footer-support img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
 
 
-.footer-main {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 0.7fr;
-    gap: 30px;
-    align-items: start;
-}
 
-.footer-support img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-}
