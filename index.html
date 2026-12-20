@@ -695,7 +695,6 @@
     </section>
 
 
-```html
 <!-- APA KATA MEREKA -->
 <section class="footer-testimonials">
 
@@ -708,89 +707,84 @@
         </p>
     </div>
 
-    <!-- CONTOH KARTU TESTIMONI -->
-    <div class="testimonial-grid">
+ ```html
+<!-- TESTIMONI SOBOLOKER -->
+<section class="testimonial-section" id="testimoni">
 
-        <div class="testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <p>
-                "SoboLoker sangat membantu mendapatkan informasi
-                lowongan kerja di wilayah Wonosobo."
-            </p>
-            <div class="testimonial-user">
-                <div class="testimonial-avatar">P</div>
-                <div>
-                    <h4>Pengguna SoboLoker</h4>
-                    <span>Pencari Kerja</span>
+    <div class="testimonial-heading">
+        <span>APA KATA MEREKA?</span>
+        <h2>Testimoni Pengguna SoboLoker</h2>
+        <p>Pengalaman dan kesan pengguna terhadap SoboLoker.</p>
+    </div>
+
+    <div class="testimonial-slider">
+
+        <div class="testimonial-track" id="testimonialTrack">
+
+            <!-- TESTIMONI 1 -->
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>
+                    "SoboLoker sangat membantu mendapatkan informasi
+                    lowongan kerja di wilayah Wonosobo."
+                </p>
+                <div class="testimonial-user">
+                    <div class="testimonial-avatar">P</div>
+                    <div>
+                        <h4>Pengguna SoboLoker</h4>
+                        <span>Pencari Kerja</span>
+                    </div>
+                    <span class="testimonial-source">Pengguna</span>
                 </div>
-                <span class="testimonial-source">WhatsApp</span>
             </div>
+
+            <!-- TESTIMONI 2 -->
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>
+                    "Informasi lowongan kerja jadi lebih mudah
+                    ditemukan tanpa harus mencari ke banyak tempat."
+                </p>
+                <div class="testimonial-user">
+                    <div class="testimonial-avatar">P</div>
+                    <div>
+                        <h4>Pengguna SoboLoker</h4>
+                        <span>Pencari Kerja</span>
+                    </div>
+                    <span class="testimonial-source">Pengguna</span>
+                </div>
+            </div>
+
+            <!-- TESTIMONI 3 -->
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>
+                    "Semoga SoboLoker terus berkembang dan semakin
+                    banyak membantu masyarakat Wonosobo."
+                </p>
+                <div class="testimonial-user">
+                    <div class="testimonial-avatar">P</div>
+                    <div>
+                        <h4>Pengguna SoboLoker</h4>
+                        <span>Masyarakat Wonosobo</span>
+                    </div>
+                    <span class="testimonial-source">Pengguna</span>
+                </div>
+            </div>
+
         </div>
 
-    </div>
+        <!-- TOMBOL SLIDER -->
+        <button class="testimonial-prev" id="testimonialPrev"
+                aria-label="Testimoni sebelumnya">&#10094;</button>
 
-    <!-- FORM KIRIM TESTIMONI -->
-    <div class="testimonial-form-box">
-
-        <h3>Bagikan Pengalamanmu!</h3>
-        <p>
-            Pernah menggunakan SoboLoker?
-            Ceritakan pengalamanmu dan bantu kami menjadi lebih baik.
-        </p>
-
-        <form id="testimonialForm">
-
-            <input
-                type="text"
-                id="testimonialName"
-                placeholder="Nama lengkap"
-                maxlength="60"
-                required
-            >
-
-            <input
-                type="text"
-                id="testimonialJob"
-                placeholder="Profesi / Status (contoh: Pencari Kerja)"
-                maxlength="60"
-                required
-            >
-
-            <textarea
-                id="testimonialMessage"
-                placeholder="Tuliskan pengalaman atau kesan kamu..."
-                maxlength="600"
-                required
-            ></textarea>
-
-            <label class="testimonial-upload-label" for="testimonialPhoto">
-                <i class="fas fa-camera"></i>
-                Tambahkan Foto Profil (Opsional)
-            </label>
-
-            <input
-                type="file"
-                id="testimonialPhoto"
-                accept="image/jpeg,image/png,image/webp"
-            >
-
-            <small class="testimonial-note">
-                Foto akan dilampirkan sendiri saat WhatsApp terbuka.
-            </small>
-
-            <button type="submit" class="testimonial-submit">
-                <i class="fab fa-whatsapp"></i>
-                Kirim Testimoni
-            </button>
-
-        </form>
-
-        <small class="testimonial-privacy">
-            Testimoni akan diperiksa terlebih dahulu sebelum
-            ditampilkan di website.
-        </small>
+        <button class="testimonial-next" id="testimonialNext"
+                aria-label="Testimoni berikutnya">&#10095;</button>
 
     </div>
+
+    <!-- TITIK INDIKATOR -->
+    <div class="testimonial-dots" id="testimonialDots"></div>
 
 </section>
 
@@ -798,7 +792,6 @@
     
 
 
-```html
 <!-- FOOTER SOBOLOKER -->
 <footer class="soboloker-footer">
     <div class="footer-container">
