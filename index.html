@@ -999,48 +999,44 @@
         }
 
 
-        // UPDATE STATISTIK LOWONGAN
-        function updateJobStatistics(jobs) {
+  
+function updateJobStatistics(jobs) {
 
-            const totalAktif = jobs.length;
+    const totalAktif = jobs.length;
 
-            if (typeof animateCounter === "function") {
+    const aktifElement = document.getElementById("totalJobsAktif");
+    const uploadedElement = document.getElementById("totalJobsUploaded");
 
-                animateCounter(
-                    document.getElementById("totalJobsAktif"),
-                    totalAktif
-                );
+    if (typeof animateCounter === "function") {
+        animateCounter(aktifElement, totalAktif);
+        animateCounter(uploadedElement, totalAktif);
+    } else {
+        if (aktifElement) aktifElement.textContent = totalAktif;
+        if (uploadedElement) uploadedElement.textContent = totalAktif;
+    }
 
-                animateCounter(
-                    document.getElementById("totalJobsSemua"),
-                    totalAktif
-                );
+    // JUMLAH LOWONGAN SETIAP KATEGORI
+    document.querySelectorAll(".category-card").forEach(button => {
 
-            } else {
+        const category = button.dataset.category.toLowerCase();
 
-                document.getElementById("totalJobsAktif").textContent = totalAktif;
-                document.getElementById("totalJobsSemua").textContent = totalAktif;
+        const total = jobs.filter(job =>
+            (job.category || "").toLowerCase() === category
+        ).length;
 
-            }
+        const count = button.querySelector(".category-count");
 
-            // JUMLAH LOWONGAN SETIAP KATEGORI
-            document.querySelectorAll(".category-card").forEach(button => {
-
-                const category = button.dataset.category.toLowerCase();
-
-                const total = jobs.filter(job =>
-                    (job.category || "").toLowerCase() === category
-                ).length;
-
-                const count = button.querySelector(".category-count");
-
-                if (count) {
-                    count.textContent = total + " Lowongan";
-                }
-
-            });
+        if (count) {
+            count.textContent = total + " Lowongan";
         }
 
+    });
+}
+
+
+
+
+        
 
         // MENGAMBIL DATA DARI SUPABASE
         async function loadJobs() {
